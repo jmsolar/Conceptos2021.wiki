@@ -16,7 +16,8 @@
 
 * https://devdocs.io/c/
 * http://c0x.coding-guidelines.com/
-* https://docs.microsoft.com/es-es/cpp/c-language/c-language-reference?view=msvc-160
+* https://docs.microsoft.com/es-es/cpp/c-language/c-identifiers?view=msvc-160
+* https://docs.microsoft.com/es-es/cpp/c-language/lifetime?view=msvc-160
 * https://docs.oracle.com/javase/8/docs/api/
 
 <div style="page-break-after: always;"></div>
@@ -39,7 +40,7 @@ En este ejemplo, resultado es un identificador para una variable de tipo entero 
 ```c
 #include <stdio.h>
 
-int main()
+void main()
 {
     int resultado;
     if ( resultado != 0 )
@@ -48,12 +49,13 @@ int main()
 ```
 
 La sintáxis permitida para el nombre de una variable esta compuesta por:
+
 _Identificador_
 
-** No dígitos: _ a b c d e f g h i j k l mn o p q r s t u v w x y z A B C D E F G H I J K L MN O P Q R S T U V W X Y Z
- * Dígitos: 0 1 2 3 4 5 6 7 8 9
- * Identificador dígito
- * Identificador no dígito
+* No dígitos: _ a b c d e f g h i j k l mn o p q r s t u v w x y z A B C D E F G H I J K L MN O P Q R S T U V W X Y Z
+* Dígitos: 0 1 2 3 4 5 6 7 8 9
+* Identificador dígito
+* Identificador no dígito
 
 El primer carácter debe ser _no dígito_. ANSI permite seis caracteres significativos en el nombre de un identificador externo y 31 para los nombres de identificadores internos (dentro de una función). Los identificadores externos (los declarados en el ámbito global o declarados con la clase de almacenamiento extern) pueden estar sujetos a restricciones de nomenclatura adicionales, porque estos identificadores se tienen que procesar con otro software, tal como vinculadores.
 El compilador considera que las mayúsculas y minúsculas son caracteres distintos. Esta característica permite crear identificadores distintos que tienen la misma ortografía pero distintas mayúsculas y minúsculas. Por ejemplo, cada uno de los identificadores siguientes es único:
@@ -65,63 +67,75 @@ Add
 aDD
 ```
 
+Los siguientes son ejemplos válidos que cumplen con las restricciones del lenguaje:
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+```c
+h
+count
+Nombre_y_Apellido
+temp1
+take_per_page
+```
 
 * Alcance
+
+Un identificador declarado con el especificador de clase de alamcenamiento _static _tiene una duración de almacenamiento estática. Éstos, a los cuales también se les denomina "global" tienen un almacenamiento y un valor definido para la duración de un programa. Se reserva el almacenamiento y su valor se inicializa una sola vez, antes del inicio del programa. Un identificador declarado con vinculación externa o interna también tiene una duración de almacenamiento estática.
+Un identificador declarado sin el especificador de clase de almacenamiento _static _tiene una duración de almacenamiento automática si se declara dentro de una función. Un identificador con la duración de almacenamiento automática (un "identificador local") tiene un almacenamiento y un valor definido únicamente en el bloque donde se define o se declara el identificador. A un identificador automático se le asigna nuevo almacenamiento cada vez que el programa entra en ese bloque y pierde el almacenamiento (y el valor) cuando el programa sale del bloque. Los identificadores declarados en una función sin vinculación también tienen una duración de almacenamiento automática.
+
+#### Reglas de alcance - globales (estáticas) / locales (automáticas)
+
+* Todas las funciones tienen una duración estática. Por consiguiente, existen en todo momento durante la ejecución del programa. Los identificadores declarados en el nivel externo (es decir, fuera de todos los bloques del programa en el mismo nivel de definiciones de función) siempre tienen una duración global (estática).
+
+* Si una variable local tiene un inicializador, se inicializa cada vez que se crea (a menos que se declare como static). Los parámetros de función también tienen una duración local. Se puede especificar la duración global para un identificador dentro de un bloque si se incluye el especificador de clase de almacenamiento static en su declaración. Una vez declarada como static la variable mantiene su valor desde una entrada del bloque hasta la siguiente.
+
+Aunque un identificador con una duración global existe a lo largo de la ejecución del programa, por ej: _una variable declarada externamente o una variable local declarada con la palabra clave static_, puede no estar visible en todas las partes del programa.
+
+### Reglas de visibilidad según su ámbito
+
+* De archivo: Aparece fuera de un bloque o una lista de parámetros y es accesible desde cualquier lugar de la unidad de traducción después de su declaración. Los identificadores con ámbito de archivo suelen denominarse "global" o "externo". El ámbito de un identificador global comienza en el momento de su definición o declaración y finaliza al final de la unidad de traducción.
+
+* De función: Una etiqueta es la única clase de identificador que tiene ámbito de función. Una etiqueta se declara implícitamente por su uso en una instrucción. Los nombres de etiqueta deben ser únicos dentro de una función. 
+
+```c
+#include <stdio.h>
+
+void main() {
+    int a = 30; int b = 56; int suma = a + b;
+    goto finalizar;
+
+    /* El mensaje no se imprimira ya que el salto (goto finalizar) se ejecutará antes que ésta */
+    printf( "La suma es:%d\n", suma);
+    finalizar: printf( "Imprimo el llamado al salto");
+}
+```
+
+> La suma es: 86
+
+* De bloque: Aparece dentro de un bloque o dentro de la lista de declaraciones de parámetros formales de una definición de función. Solo es visible desde el momento de su declaración o definición hasta el final del bloque que contiene su declaración o definición. Su ámbito se limita a ese bloque y los bloques anidados en ese bloque y termina en la llave de cierre del bloque asociado. Dichos identificadores se denominan a veces "variables locales".
+
+```c
+#include <stdio.h>
+int a = 13; int b = 9; int suma;
+
+void uno() {
+    const b = -4; suma = a + b; printf( "La suma es:%d\n", suma);
+}
+
+void main() {
+    printf( "La suma es:%d\n", suma); uno(); printf( "La suma es:%d\n", suma);
+}
+```
+
+> La suma es: 22
+
+> La suma es: 9
+
+> La suma es: 9
+
+* De prototipo de función: Aparece en la lista de declaraciones de parámetros (no es parte de la declaración de función). Su ámbito finaliza al final del declarador de función.
+
 * Tipo
+
+
 * L-value
 * R-value
