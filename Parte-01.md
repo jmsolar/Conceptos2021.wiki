@@ -36,7 +36,7 @@ Analizaremos sobre el lenguaje C los siguientes conceptos sobre variables con ej
 Los nombres de identificadores deben diferir en ortografía y mayúsculas y minúsculas de cualquier palabra clave. No se puede utilizar palabras clave propias del lenguaje como identificadores; se reservan para uso especial. Para crear un identificador, se especifica en la declaración de una variable, un tipo o una función. 
 En este ejemplo, resultado es un identificador para una variable de tipo entero y main y printf son nombres de identificador para funciones.
 
-```
+```c
 #include <stdio.h>
 
 int main()
@@ -58,12 +58,12 @@ _Identificador_
 El primer carácter debe ser _no dígito_. ANSI permite seis caracteres significativos en el nombre de un identificador externo y 31 para los nombres de identificadores internos (dentro de una función). Los identificadores externos (los declarados en el ámbito global o declarados con la clase de almacenamiento extern) pueden estar sujetos a restricciones de nomenclatura adicionales, porque estos identificadores se tienen que procesar con otro software, tal como vinculadores.
 El compilador considera que las mayúsculas y minúsculas son caracteres distintos. Esta característica permite crear identificadores distintos que tienen la misma ortografía pero distintas mayúsculas y minúsculas. Por ejemplo, cada uno de los identificadores siguientes es único:
 
-``
+```c
 add
 ADD
 Add
 aDD
-``
+```
 
 
 
