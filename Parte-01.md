@@ -18,6 +18,11 @@
 * http://c0x.coding-guidelines.com/
 * https://docs.microsoft.com/es-es/cpp/c-language/c-identifiers?view=msvc-160
 * https://docs.microsoft.com/es-es/cpp/c-language/lifetime?view=msvc-160
+* https://docs.microsoft.com/es-es/cpp/c-language/l-value-and-r-value-expressions?view=msvc-160
+* https://www.unioviedo.es/ate/manuel/ESMC-EyA-Bolonia/Programacion-en-C.pdf
+* https://www.fing.edu.uy/tecnoinf/mvd/cursos/prinprog/material/teo/prinprog-teorico02a.pdf
+* http://www.profmatiasgarcia.com.ar/uploads/tutoriales/Lenguaje_C_Tema_5.pdf
+* http://www.it.uc3m.es/pbasanta/asng/course_notes/data_types_es.html
 * https://docs.oracle.com/javase/8/docs/api/
 
 <div style="page-break-after: always;"></div>
@@ -135,6 +140,24 @@ void main() {
 * De prototipo de función: Aparece en la lista de declaraciones de parámetros (no es parte de la declaración de función). Su ámbito finaliza al final del declarador de función.
 
 * Tipo
+
+* char y cadena de carácteres: El tipo char se usa para almacenar el valor entero de un miembro del conjunto de caracteres que se puede representar. Ese valor entero es el código ASCII correspondiente al carácter especificado.
+Las cadenas de texto o strings son simplemente tablas de “char”.
+
+Algunas operaciones posibles
+
+```
+strcpy(char a[], char b[]): Copia el String b al string a
+strlen(char a[]): Obtiene el largo de un string
+strcmp(char a[],char b[]): Compara si dos string son iguales. Retorna 0 si son iguales
+strcat(char a[], char b[]): Concatena dos strings
+```
+
+* int: Suele ser de 16 bits o 2 bytes. En los sistemas operativos de 32 bits, el tipo int suele ser de 32 bits o 4 bytes. Los enteros con signo se representan en forma de complemento de dos. El bit más significativo contiene el signo: 1 si es negativo, 0 si es positivo y cero.
+
+* float: Utilizan el formato IEEE. Los valores de precisión tienen 4 bytes, formados por un bit de signo, un exponente binario de 8 bits con exceso 127 y una mantisa de 23 bits. La mantisa representa un número entre 1,0 y 2,0. Dado que el bit de alto nivel de la mantisa siempre es 1, no se almacena en el número. En esta representación se proporciona un intervalo de aproximadamente 3,4E-38 a 3,4E+38.
+
+* double: Tiene un exponente 1023 que supera los 11 bits y una mantisa de 52 bits, más el bit de orden superior implícito. Este formato proporciona un intervalo de aproximadamente 1,7E–308 a 1,7E+308.
 
 
 * L-value
