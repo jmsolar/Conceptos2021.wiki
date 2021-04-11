@@ -37,7 +37,7 @@
 
 Analizaremos sobre el lenguaje C los siguientes conceptos sobre variables con ejemplos prácticos para mayor entendimiento:
 
-* Nombre
+### Nombre
 
 Los nombres de identificadores deben diferir en ortografía y mayúsculas y minúsculas de cualquier palabra clave. No se puede utilizar palabras clave propias del lenguaje como identificadores; se reservan para uso especial. Para crear un identificador, se especifica en la declaración de una variable, un tipo o una función. 
 En este ejemplo, resultado es un identificador para una variable de tipo entero y main y printf son nombres de identificador para funciones.
@@ -82,12 +82,12 @@ temp1
 take_per_page
 ```
 
-* Alcance
+### Alcance
 
 Un identificador declarado con el especificador de clase de alamcenamiento _static _tiene una duración de almacenamiento estática. Éstos, a los cuales también se les denomina "global" tienen un almacenamiento y un valor definido para la duración de un programa. Se reserva el almacenamiento y su valor se inicializa una sola vez, antes del inicio del programa. Un identificador declarado con vinculación externa o interna también tiene una duración de almacenamiento estática.
 Un identificador declarado sin el especificador de clase de almacenamiento _static _tiene una duración de almacenamiento automática si se declara dentro de una función. Un identificador con la duración de almacenamiento automática (un "identificador local") tiene un almacenamiento y un valor definido únicamente en el bloque donde se define o se declara el identificador. A un identificador automático se le asigna nuevo almacenamiento cada vez que el programa entra en ese bloque y pierde el almacenamiento (y el valor) cuando el programa sale del bloque. Los identificadores declarados en una función sin vinculación también tienen una duración de almacenamiento automática.
 
-#### Reglas de alcance - globales (estáticas) / locales (automáticas)
+##### Reglas de alcance - globales (estáticas) / locales (automáticas)
 
 * Todas las funciones tienen una duración estática. Por consiguiente, existen en todo momento durante la ejecución del programa. Los identificadores declarados en el nivel externo (es decir, fuera de todos los bloques del programa en el mismo nivel de definiciones de función) siempre tienen una duración global (estática).
 
@@ -95,7 +95,7 @@ Un identificador declarado sin el especificador de clase de almacenamiento _stat
 
 Aunque un identificador con una duración global existe a lo largo de la ejecución del programa, por ej: _una variable declarada externamente o una variable local declarada con la palabra clave static_, puede no estar visible en todas las partes del programa.
 
-### Reglas de visibilidad según su ámbito
+##### Reglas de visibilidad según su ámbito
 
 * De archivo: Aparece fuera de un bloque o una lista de parámetros y es accesible desde cualquier lugar de la unidad de traducción después de su declaración. Los identificadores con ámbito de archivo suelen denominarse "global" o "externo". El ámbito de un identificador global comienza en el momento de su definición o declaración y finaliza al final de la unidad de traducción.
 
@@ -139,7 +139,7 @@ void main() {
 
 * De prototipo de función: Aparece en la lista de declaraciones de parámetros (no es parte de la declaración de función). Su ámbito finaliza al final del declarador de función.
 
-* Tipo
+### Tipo
 
 * char y cadena de carácteres: El tipo char se usa para almacenar el valor entero de un miembro del conjunto de caracteres que se puede representar. Ese valor entero es el código ASCII correspondiente al carácter especificado.
 Las cadenas de texto o strings son simplemente tablas de “char”.
@@ -160,5 +160,5 @@ strcat(char a[], char b[]): Concatena dos strings
 * double: Tiene un exponente 1023 que supera los 11 bits y una mantisa de 52 bits, más el bit de orden superior implícito. Este formato proporciona un intervalo de aproximadamente 1,7E–308 a 1,7E+308.
 
 
-* L-value
-* R-value
+### L-value
+### R-value
