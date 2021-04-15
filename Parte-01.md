@@ -141,8 +141,8 @@ void main() {
 
 ### Tipo
 
-* char y cadena de carácteres: El tipo char se usa para almacenar el valor entero de un miembro del conjunto de caracteres que se puede representar. Ese valor entero es el código ASCII correspondiente al carácter especificado.
-Las cadenas de texto o strings son simplemente tablas de “char”.
+* carácteres: El tipo char se usa para almacenar el valor entero de un miembro del conjunto de caracteres que se puede representar. Ese valor entero es el código ASCII correspondiente al carácter especificado.
+Las cadenas de texto o strings son simplemente tablas de “char”, es decir, un conjunto agrupado de carácteres que forman palabras.
 
 Algunas operaciones posibles
 
@@ -152,13 +152,52 @@ strlen(char a[]): Obtiene el largo de un string
 strcmp(char a[],char b[]): Compara si dos string son iguales. Retorna 0 si son iguales
 strcat(char a[], char b[]): Concatena dos strings
 ```
+* numéricos: Dividido en dos grandes grupos; enteros y flotantes.
 
-* int: Suele ser de 16 bits o 2 bytes. En los sistemas operativos de 32 bits, el tipo int suele ser de 32 bits o 4 bytes. Los enteros con signo se representan en forma de complemento de dos. El bit más significativo contiene el signo: 1 si es negativo, 0 si es positivo y cero.
+Algunas operaciones posibles
 
-* float: Utilizan el formato IEEE. Los valores de precisión tienen 4 bytes, formados por un bit de signo, un exponente binario de 8 bits con exceso 127 y una mantisa de 23 bits. La mantisa representa un número entre 1,0 y 2,0. Dado que el bit de alto nivel de la mantisa siempre es 1, no se almacena en el número. En esta representación se proporciona un intervalo de aproximadamente 3,4E-38 a 3,4E+38.
+| OPERACIÓN | OPERADOR|
+| ------------- | ------------- |
+| Suma  | + |
+| Resta  | -  |
+| Multiplicación | * |
+| División | / |
+| Módulo | % |
 
-* double: Tiene un exponente 1023 que supera los 11 bits y una mantisa de 52 bits, más el bit de orden superior implícito. Este formato proporciona un intervalo de aproximadamente 1,7E–308 a 1,7E+308.
+* booleanos: representan los estados _verdadero_ y _falso_
+Las expresiones booleanas se forman utilizando los operadores de igualdad y los operadores relacionales. Estos últimos tienen el mismo nivel de precedencia y se asocian de izquierda a derecha. Los operadores de igualdad tienen un nivel de precedencia menor en comparación y también se asocian de izquierda a derecha.
 
+| Operador de igualdad | significa | ejemplo | es verdadero si |
+| ------------- | ------------- | ------------- | ------------- |
+| == | igualdad | x==y | x es igual a y |
+| != | distinto | x!=y | x es distinto a y |
 
-### L-value
-### R-value
+| Operador relacional | significa | ejemplo de condición | es verdadero si |
+| ------------- | ------------- | ------------- | ------------- |
+| > | mayor | x>y | x es mayor que y |
+| < | menor | x<y | x es menor que y |
+| >= | mayor o igual | x>=y | x es mayor o igual a y |
+| <= | menor o igual | x<=y | x es menor o igual a y |
+
+Existe la posibilidad de aplicar expresiones booleanas con conectores lógicos como:
+
+| Operador | Significado | ejemplo | verdadero si |
+| ------------- | ------------- | ------------- | ------------- |
+| && | AND | x && y | x e y son verdaderos, falso en otro caso |
+| \|\| | OR | x\|\|y | verdadero si x o y son verdaderos, falso en otro caso |
+| ! | NOT | !x | verdadero si x es falso, falso si x es verdadero |
+
+### L-value y R-value
+
+Las expresiones que hacen referencia a ubicaciones de memoria se denominan expresiones de “L valor”. Estás representa un valor de "localizador" de la región de almacenamiento o un valor "izquierdo", lo que implica que puede aparecer a la izquierda del signo igual ( = ). Los L valores suelen ser identificadores. Las expresiones que hacen referencia a ubicaciones modificables se denominan “L valores modificables”. No puede tener un tipo de matriz, un tipo incompleto o un tipo con el atributo const. Para que las estructuras y las uniones sean L valores modificables, no deben tener ningún miembro con el atributo const. El nombre del identificador indica una ubicación de almacenamiento, mientras que el valor de la variable es el valor almacenado en esa ubicación. Un identificador es un L valor modificable si hace referencia a una ubicación de memoria y si su tipo es aritmético, de estructura, de unión o de puntero. Por ej, si _ptr_ es un puntero a una porción de memoria, entonces *ptr es un L valor modificable que designa la región de memoria a la que apunta _ptr_.
+
+Cualquiera de las siguientes expresiones de C pueden ser expresiones de valor L:
+
+* Un identificador de tipo entero, flotante, puntero, estructura o unión
+* Una expresión de subíndice ( [ ] ) que no se evalúe como una matriz
+* Una expresión de selección de miembro ( -> o . )
+* Una expresión de direccionamiento indirecto unario (*) que no hace referencia a una matriz
+* Una expresión de L valor entre paréntesis
+* Un objeto const
+
+El término “R valor” se utiliza a veces para describir el valor de una expresión y distinguirlo de un L valor. Todos los L valores son R valores, pero no se cumple lo contrario.
