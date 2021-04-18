@@ -88,7 +88,9 @@ En comparación, estos tienen menor prioridad que los operadores aritméticos, p
 En C existe un número reducido de palabras reservadas (tan solo 32). Estas son: 
 
 ```c
-auto, break, case, char, const, continue, default, do, double, else, enum, extern, float, for, goto, if, int, long, register, return, short, signed, sizeof, static, struct, switch, typedef, union, unsigned, void, volatile y while.
+auto, break, case, char, const, continue, default, do, double, else, enum, extern, 
+float, for, goto, if, int, long, register, return, short, signed, sizeof, static, struct, switch, 
+typedef, union, unsigned, void, volatile y while
 ```
 
 En Java, el total de palabras reservadas es mayor ya que son 54 (a las que luego fueron añadidas 10 en versiones posteriores). 
