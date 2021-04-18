@@ -24,12 +24,121 @@
 * http://www.profmatiasgarcia.com.ar/uploads/tutoriales/Lenguaje_C_Tema_5.pdf
 * http://www.it.uc3m.es/pbasanta/asng/course_notes/data_types_es.html
 * https://docs.oracle.com/javase/8/docs/api/
+* https://informatica.uv.es/estguia/ATD/apuntes/laboratorio/Lenguaje-C.pdf
+* https://www.w3schools.com/java/java_syntax.asp
+* https://www.aprenderaprogramar.com/index.php?option=com_content&view=category&id=82&Itemid=210
+* https://javadesdecero.es/basico/operadores-en-java-ejemplos/ 
 
 <div style="page-break-after: always;"></div>
 
 **A. Enuncie y compare distintas caracteristicas (o criterios de evaluación) de cada uno de los lenguajes asignados funcamentando cada uno con ejemplos de código.**
 
 **B. Defina y compare diferentes aspectos de la sintáxis que Ud. considere. Ejemplifique.**
+
+La mejor forma de comparar la sintáxis de ambos lenguajes, es analizando cómo implementan los elementos de su sintáxis. Estos son:
+
+* Alfabeto o conjunto de caracteres
+
+En C, para formar los elementos básicos (constantes, variables, operadores, expresiones) pueden utilizarse, las letras mayúsculas de la "A" a la "Z", las minúsculas de la "a" a la "z", los dígitos del "0" al "9" y ciertos caracteres especiales (!, *, +, \ , ", <, #, (, =, |, {, >, %, ), ~, ;, }, /, ^, -, _, [, :, ', ?, &, ., ], “blanco”).
+El lenguaje Java utiliza el conjunto de caracteres Unicode, que incluye no solamente el conjunto ASCII sino también caracteres específicos de la mayoría de los alfabetos. Así, podemos declarar una variable que contenga la letra ñ.
+
+* Identificadores
+
+Tanto Java como C son lenguajes denominados “case-sensitive”, esto quiere decir que diferencian entre mayúsculas y minúsculas al momento de analizar los identificadores. Por ej, diferencian entre una palabra escrita total o parcialmente en mayúsculas y otra escrita completamente en minúsculas. 
+En ambos lenguajes, la declaración de una o más variables tienen la siguiente forma:
+ <tipo de dato> <nombre de la variable> [, <nombre de variable>];
+
+En el lenguaje C, puede ser un identificador cualquier palabra que comience por una letra o por un subrayado, pudiendo contener en su interior letras, números y subrayados. La longitud máxima de un identificador depende del compilador que se esté usando, pero, generalmente, suelen ser de 32 caracteres, ignorándose todos aquellos caracteres que componen el identificador y sobrepasan la longitud máxima. Algunos ejemplos de variables de C serían:
+
+```c
+float a; 
+int b,c; 
+char caracter, otro_caracter;
+```
+
+En Java, el primer carácter tiene que ser una letra (a, b, c...), el carácter guión bajo (_) o el dólar ($), y los siguientes caracteres pueden ser letras, el guión bajo, el dólar o dígitos (0, 1, 2...).
+Cabe destacar que ninguno de los dos lenguajes permite usar palabras reservadas para un identificador.
+Este aspecto es abordado en el punto D con mayor profundidad.
+
+* Operadores
+
+Sorprendentemente, los operadores principales (aritméticos, lógicos y relacionales) de ambos lenguajes son idénticos. A continuación, se incluyen cuadros indicando cuáles son.
+
+| OPERADOR | OPERACION | OPERADOR | OPERACION | OPERADOR | OPERACION |
+| ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
+| ++ | Incremento | -- | Decremento | | |
+| - | Menos unario | | | | | |
+| * | Multiplicación | / | División | % | Módulo |
+| + | Suma  | - | Resta | | |
+
+_Donde, misma fila indica misma precedencia_
+
+En C, los operadores _incremento_ y _decremento_ pueden ubicarse antes o después del operando siempre y cuando esta instrucción sea usada de forma aislada. Por ej: 
+
+```c
+++x
+x++
+```
+
+Los operadores relacionales y lógicos de C y Java se encuentran detallados en el punto D, sección _TIPO_
+En comparación, estos tienen menor prioridad que los operadores aritméticos, por lo que escribir “10>3+9” es equivalente a escribir “10>(3+9)”.
+
+* Palabras clave y palabras reservadas
+
+En C existe un número reducido de palabras reservadas (tan solo 32). Estas son: 
+
+```c
+auto, break, case, char, const, continue, default, do, double, else, enum, extern, float, for, goto, if, int, long, register, return, short, signed, sizeof, static, struct, switch, typedef, union, unsigned, void, volatile y while.
+```
+
+En Java, el total de palabras reservadas es mayor ya que son 54 (a las que luego fueron añadidas 10 en versiones posteriores). 
+Aquí claramente vemos una diferencia, en Java tenemos casi el doble de palabras reservadas que en C. Esto nos genera mayor complicación al momento de aprender Java, nos limita las palabras que podemos usar para nuestros identificadores.
+
+* Comentarios y uso de blancos
+
+Java y C usan los mismos caracteres para los comentarios, cumpliendo el mismo efecto en ambos lenguajes:
+Los comentarios en línea comienzan con “//” y finalizan cuando termina esa línea.
+
+```c
+// Esto es un comentario de un sólo renglón en C
+/* Esto es un comentario en múltiples renglones.
+   Y todo esto será ignorado
+   por el compilador de C */
+```
+
+```java
+// Esto es un comentario de un sólo renglón en Java
+/* Esto es un comentario en múltiples renglones.
+   Y todo esto será ignorado
+   por el compilador de Java */
+```
+
+Como puede observarse en ambos lenguajes se utiliza la misma sintaxís para la utilización de comentarios. Además cabe destacar que no es obligatorio el uso de blancos para la indentación del código, pero es altamente recomendado su correcto uso para aumentar la legibilidad del código.
+
+También nos resulta conveniente analizar estos lenguajes según el tipo de sintaxis.
+
+* Sintaxis Abstracta
+
+Todo programa de C consta básicamente de un conjunto de funciones, y una función llamada “main”, la cual es la primera que se ejecuta al comenzar el programa, llamándose desde ella al resto de funciones que componen nuestro programa.
+De una forma bastante similar, todos los programas de Java requieren la implementación del método “main()” que se ejecuta al iniciar el programa.
+
+* Sintaxis Concreta
+
+Java y C son similares en cuanto a su sintaxis concreta, por ej ambos lenguajes:
+
+- [x] usan los corchetes para delimitar el cuerpo de una función
+- [x] requieren que las sentencias de código finalicen con un punto y coma (“;”)
+- [x] usan los mismos caracteres de la misma forma para realizar comentarios en el código
+- [x] usan la sentencia “return” para devolver un valor al final de una función
+- [x] usan los mismos operadores principales 
+
+* Sintaxis Pragmática
+
+A nuestro entender, el código escrito en Java es ligeramente más legible que el que fue escrito en C. Sin embargo, como vimos previamente, ambos lenguajes comparten muchas cosas en común.
+Tanto en C como en Java, se pueden omitir los corchetes que delimitan el cuerpo de un bloque de código, si éste contiene sólo una sentencia. Esto puede conducir a errores al momento de modificar el código, por ejemplo agregando una sentencia en el mismo bloque y olvidando agregar los corchetes.
+
+_Conclusión final sobre la sintaxis de ambos lenguajes_
+Ambos lenguajes son muy similares en cuanto a su sintaxis. Comparten la mayoría de sus características al momento de ser escritos, pero mantienen sus diferencias.
 
 **C. Enuncie y compare distintos aspectos semánticos (tanto de la semántica estática y dinámica) de cada uno de los lenguajes asignados.**
 
@@ -153,16 +262,7 @@ strcmp(char a[],char b[]): Compara si dos string son iguales. Retorna 0 si son i
 strcat(char a[], char b[]): Concatena dos strings
 ```
 * numéricos: Dividido en dos grandes grupos; enteros y flotantes.
-
-Algunas operaciones posibles
-
-| OPERACIÓN | OPERADOR|
-| ------------- | ------------- |
-| Suma  | + |
-| Resta  | -  |
-| Multiplicación | * |
-| División | / |
-| Módulo | % |
+Las operaciones se encuentran detalladas en el punto B de este mismo documento.
 
 * booleanos: representan los estados _verdadero_ y _falso_
 Las expresiones booleanas se forman utilizando los operadores de igualdad y los operadores relacionales. Estos últimos tienen el mismo nivel de precedencia y se asocian de izquierda a derecha. Los operadores de igualdad tienen un nivel de precedencia menor en comparación y también se asocian de izquierda a derecha.
