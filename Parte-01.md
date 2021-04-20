@@ -156,13 +156,19 @@ En Java existe un recolector de basura, el cual libera automáticamente de la me
 A continuación, se presenta un cuadro resumen elaborado por la AmericanTI
 
 | CARACTERISTICA | C | JAVA |
-| Expresividad | Regular | Muy buena |
-| Expresividad | Regular | Muy buena |
-| Expresividad | Regular | Muy buena |
-| Expresividad | Regular | Muy buena |
-| Expresividad | Regular | Muy buena |
-| Expresividad | Regular | Muy buena |
-
+| ------------- | ------------- | ------------- |
+| Expresividad | regular | muy buena |
+| Bien definido | regular | muy buena |
+| Tipos y estructuras de datos | deficiente| muy buena |
+| Modularidad| regular | muy buena |
+| Facilidad de E/S | buena | buena |
+| Transportabilidad/Portabilidad | buena | excelente |
+| Eficiencia/Performance | excelente | buena |
+| Pedagogía | regular | buena |
+| Generalidad | buena | muy buena |
+| Estandarización | buena | excelente |
+| Evolución | estable | acelerada |
+| Soporte de librerías | bueno| excelente |
 
 **B. Defina y compare diferentes aspectos de la sintáxis que Ud. considere. Ejemplifique.**
 
