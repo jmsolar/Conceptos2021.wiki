@@ -48,10 +48,8 @@ A continuación, se presenta un ejemplo en donde se ingresan dos números y se r
 ```c
 int main()
 {
-    int n1, n2;
-    printf( "\n   Introduzca el primer n%cmero (entero): ", 163 );
-    scanf( "%d", &n1 );
-    printf( "\n   Introduzca el segundo n%cmero (entero): ", 163 );
+    int n1, n2; printf( "\n   Introduzca el primer n%cmero (entero): ", 163 );
+    scanf( "%d", &n1 ); printf( "\n   Introduzca el segundo n%cmero (entero): ", 163 );
     scanf( "%d", &n2 );
     if ( n1 > n2 )
         printf( "\n   El %d es mayor.", n1 );
@@ -64,21 +62,20 @@ int main()
 ```
 
 ```java
-public class Practica2{
+public class InOut{
     public static void main(String[]args){    
-    Scanner teclado = new Scanner();
-    int a;
-    int b;
-    print("Ingrese el primer número: ");
-    a=teclado.nextInt();
-    print("ingrese el segundo número: ");
-    b=teclado.nextInt();
-    if(a>b) print("el número mayor es: "+a);
-    else print("el número mayor es: "+b);}
+       Scanner teclado = new Scanner();
+       int a; int b;
+       print("Ingrese el primer número: "); a=teclado.nextInt();
+       print("ingrese el segundo número: "); b=teclado.nextInt();
+       if(a>b) print("el número mayor es: "+a);
+       else print("el número mayor es: "+b);
+   }
 }
 ```
 
 * Claridad en los bindings
+
 En cuanto a la ligadura, tanto Java como C se establecen la ligadura en tiempo de compilación. 
 
 * Confiabilidad: Chequeo de tipos y manejo de excepciones
@@ -93,9 +90,7 @@ int b; /*Declaro otra variable para número enteros*/
 b=a;
 ```
 
-Esta característica impone mucha más responsabilidad sobre el programador.
-En contrapartida, Java es un lenguaje fuertemente tipado lo que permite la detección del mal manejo de variables que resultan en errores de tipo. En el ejemplo anterior, Java hubiese lanzado una excepción en tiempo de ejecución.
-Por otro lado, en Java, cada vez que ocurre un error se lanza una excepción mientras que C no tiene excepciones. Los errores en C los retorna una función (en caso de que el error sea esperado) o el programa directamente se bloquea.
+Esta característica impone mucha más responsabilidad sobre el programador. En contrapartida, Java es un lenguaje fuertemente tipado lo que permite la detección del mal manejo de variables que resultan en errores de tipo. En el ejemplo anterior, Java hubiese lanzado una excepción en tiempo de ejecución. Por otro lado, en Java, cada vez que ocurre un error se lanza una excepción mientras que C no tiene excepciones. Los errores en C los retorna una función (en caso de que el error sea esperado) o el programa directamente se bloquea.
 
 * Soporte: Accesible para cualquiera. Debería poder ser implementado en diferentes plataformas. Existencia de medios para familiarizarse con el lenguaje
 
@@ -110,8 +105,7 @@ En conclusión, si es imprescindible una máxima portabilidad a "bajo costo", la
 
 * Abstracción
 
-Java es un lenguaje de programación OO. La abstracción es uno de los pilares de este paradigma. Un objeto es una abstracción de algún hecho o ente del mundo real, con atributos que representan sus características o propiedades, y métodos que emulan su comportamiento o actividad
-Por otro lado, C es un lenguaje procedural y no hay noción de objetos en él.
+Java es un lenguaje de programación OO. La abstracción es uno de los pilares de este paradigma. Un objeto es una abstracción de algún hecho o ente del mundo real, con atributos que representan sus características o propiedades, y métodos que emulan su comportamiento o actividad. Por otro lado, C es un lenguaje procedural y no hay noción de objetos en él.
 
 * Ortogonalidad
 
@@ -128,18 +122,12 @@ int f = 3;
 Considerando que se utiliza el entero "objeto", la semántica esperada del operador ‘==’ funciona únicamente en condiciones con "literales", con "primitivos" o con objetos creados de manera especial (polimórfica), o sea, tenemos no-ortogonalidad. Sin embargo, el lenguaje no es consecuente con esto pues el operador ‘<’ no compara referencias mientras que el operador ‘==’ sí y además la comparación con ‘==’ compara valores cuando se trata de objetos inicializados de manera polimórfica (estamos hablando del objeto Integer).  Así:
 
 ```java
-if (a == b) /* Verdadero, funciona como esperado. */
-  println("a == b");
-if (b == c) /* ¡Falso, no funciona como esperado! */
-  println("b == c");
-if (c == d) /* ¡Falso, no funciona como esperado! */
-  println("c == d");
-if (e < d) /* Verdadero, funciona como esperado (con la semántica de entero a pesar de ser referencias). */
-  println("e < d");
-if (d == f) /* Verdadero, funciona como esperado. */
-  println("d == e");
-if (a == f) /* Verdadero, funciona como esperado. */
-  println("a == e");
+if (a == b) /* Verdadero, funciona como esperado */ println("a == b");
+if (b == c) /* Falso, no funciona como esperado */ println("b == c");
+if (c == d) /* Falso, no funciona como esperado */ println("c == d");
+if (e < d) /* Verdadero, funciona como esperado (con la semántica de entero a pesar de ser referencias) */ println("e < d");
+if (d == f) /* Verdadero, funciona como esperado */ println("d == e");
+if (a == f) /* Verdadero, funciona como esperado */ println("a == e");
 ```
 
 * Eficiencia: Tiempo y Espacio. Esfuerzo humano. Optimización
@@ -182,15 +170,12 @@ El lenguaje Java utiliza el conjunto de caracteres Unicode, que incluye no solam
 * Identificadores
 
 Tanto Java como C son lenguajes denominados “case-sensitive”, esto quiere decir que diferencian entre mayúsculas y minúsculas al momento de analizar los identificadores. Por ej, diferencian entre una palabra escrita total o parcialmente en mayúsculas y otra escrita completamente en minúsculas. 
-En ambos lenguajes, la declaración de una o más variables tienen la siguiente forma:
- <tipo de dato> <nombre de la variable> [, <nombre de variable>];
+En ambos lenguajes, la declaración de una o más variables tienen la siguiente forma: <tipo de dato> <nombre de la variable> [, <nombre de variable>];
 
 En el lenguaje C, puede ser un identificador cualquier palabra que comience por una letra o por un subrayado, pudiendo contener en su interior letras, números y subrayados. La longitud máxima de un identificador depende del compilador que se esté usando, pero, generalmente, suelen ser de 32 caracteres, ignorándose todos aquellos caracteres que componen el identificador y sobrepasan la longitud máxima. Algunos ejemplos de variables de C serían:
 
 ```c
-float a; 
-int b,c; 
-char caracter, otro_caracter;
+float a; int b,c; char caracter, otro_caracter;
 ```
 
 En Java, el primer carácter tiene que ser una letra (a, b, c...), el carácter guión bajo (_) o el dólar ($), y los siguientes caracteres pueden ser letras, el guión bajo, el dólar o dígitos (0, 1, 2...).
@@ -213,12 +198,10 @@ _Donde, misma fila indica misma precedencia_
 En C, los operadores _incremento_ y _decremento_ pueden ubicarse antes o después del operando siempre y cuando esta instrucción sea usada de forma aislada. Por ej: 
 
 ```c
-++x
-x++
+++x; x++
 ```
 
-Los operadores relacionales y lógicos de C y Java se encuentran detallados en el punto D, sección _TIPO_
-En comparación, estos tienen menor prioridad que los operadores aritméticos, por lo que escribir “10>3+9” es equivalente a escribir “10>(3+9)”.
+Los operadores relacionales y lógicos de C y Java se encuentran detallados en el punto D, sección _TIPO_. En comparación, estos tienen menor prioridad que los operadores aritméticos, por lo que escribir “10>3+9” es equivalente a escribir “10>(3+9)”.
 
 * Palabras clave y palabras reservadas
 
@@ -235,21 +218,13 @@ Aquí claramente vemos una diferencia, en Java tenemos casi el doble de palabras
 
 * Comentarios y uso de blancos
 
-Java y C usan los mismos caracteres para los comentarios, cumpliendo el mismo efecto en ambos lenguajes:
-Los comentarios en línea comienzan con “//” y finalizan cuando termina esa línea.
+Java y C usan los mismos caracteres para los comentarios, cumpliendo el mismo efecto en ambos lenguajes: los comentarios en línea comienzan con “//” y finalizan cuando termina esa línea.
 
-```c
-// Esto es un comentario de un sólo renglón en C
-/* Esto es un comentario en múltiples renglones.
-   Y todo esto será ignorado
-   por el compilador de C */
 ```
-
-```java
-// Esto es un comentario de un sólo renglón en Java
+// Esto es un comentario de un sólo renglón
 /* Esto es un comentario en múltiples renglones.
    Y todo esto será ignorado
-   por el compilador de Java */
+   por el compilador */
 ```
 
 Como puede observarse en ambos lenguajes se utiliza la misma sintaxís para la utilización de comentarios. Además cabe destacar que no es obligatorio el uso de blancos para la indentación del código, pero es altamente recomendado su correcto uso para aumentar la legibilidad del código.
@@ -258,8 +233,7 @@ También nos resulta conveniente analizar estos lenguajes según el tipo de sint
 
 * Sintaxis Abstracta
 
-Todo programa de C consta básicamente de un conjunto de funciones, y una función llamada “main”, la cual es la primera que se ejecuta al comenzar el programa, llamándose desde ella al resto de funciones que componen nuestro programa.
-De una forma bastante similar, todos los programas de Java requieren la implementación del método “main()” que se ejecuta al iniciar el programa.
+Todo programa de C consta básicamente de un conjunto de funciones, y una función llamada “main”, la cual es la primera que se ejecuta al comenzar el programa, llamándose desde ella al resto de funciones que componen nuestro programa. De una forma bastante similar, todos los programas de Java requieren la implementación del método “main()” que se ejecuta al iniciar el programa.
 
 * Sintaxis Concreta
 
@@ -291,13 +265,10 @@ Los nombres de identificadores deben diferir en ortografía y mayúsculas y min�
 En este ejemplo, resultado es un identificador para una variable de tipo entero y main y printf son nombres de identificador para funciones.
 
 ```c
-#include <stdio.h>
-
 void main()
 {
     int resultado;
-    if ( resultado != 0 )
-        printf_s( "Ejemplo atributo Nombre N01\n" );
+    if ( resultado != 0 ) printf_s( "Ejemplo atributo Nombre N01\n" );
 }
 ```
 
@@ -314,20 +285,13 @@ El primer carácter debe ser _no dígito_. ANSI permite seis caracteres signific
 El compilador considera que las mayúsculas y minúsculas son caracteres distintos. Esta característica permite crear identificadores distintos que tienen la misma ortografía pero distintas mayúsculas y minúsculas. Por ejemplo, cada uno de los identificadores siguientes es único:
 
 ```c
-add
-ADD
-Add
-aDD
+add ADD Add aDD
 ```
 
 Los siguientes son ejemplos válidos que cumplen con las restricciones del lenguaje:
 
 ```c
-h
-count
-Nombre_y_Apellido
-temp1
-take_per_page
+h count Nombre_y_Apellido temp1 take_per_page
 ```
 
 ### Alcance
@@ -350,8 +314,6 @@ Aunque un identificador con una duración global existe a lo largo de la ejecuci
 * De función: Una etiqueta es la única clase de identificador que tiene ámbito de función. Una etiqueta se declara implícitamente por su uso en una instrucción. Los nombres de etiqueta deben ser únicos dentro de una función. 
 
 ```c
-#include <stdio.h>
-
 void main() {
     int a = 30; int b = 56; int suma = a + b;
     goto finalizar;
@@ -367,7 +329,6 @@ void main() {
 * De bloque: Aparece dentro de un bloque o dentro de la lista de declaraciones de parámetros formales de una definición de función. Solo es visible desde el momento de su declaración o definición hasta el final del bloque que contiene su declaración o definición. Su ámbito se limita a ese bloque y los bloques anidados en ese bloque y termina en la llave de cierre del bloque asociado. Dichos identificadores se denominan a veces "variables locales".
 
 ```c
-#include <stdio.h>
 int a = 13; int b = 9; int suma;
 
 void uno() {
