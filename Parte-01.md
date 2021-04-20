@@ -18,20 +18,151 @@
 * http://c0x.coding-guidelines.com/
 * https://docs.microsoft.com/es-es/cpp/c-language/c-identifiers?view=msvc-160
 * https://docs.microsoft.com/es-es/cpp/c-language/lifetime?view=msvc-160
+* Enrique Vicente Bonet Esteban. Lenguaje de Programación C.
+* SEBESTA: Concepts of Programming languages. Benjamin/Cumming. (2010) 10a. Ed.
 * https://docs.microsoft.com/es-es/cpp/c-language/l-value-and-r-value-expressions?view=msvc-160
 * https://www.unioviedo.es/ate/manuel/ESMC-EyA-Bolonia/Programacion-en-C.pdf
 * https://www.fing.edu.uy/tecnoinf/mvd/cursos/prinprog/material/teo/prinprog-teorico02a.pdf
 * http://www.profmatiasgarcia.com.ar/uploads/tutoriales/Lenguaje_C_Tema_5.pdf
+* T. Karvi. C Programming, Chapter 1: C vs. Java, Types, Reading and Writing. (2013)
 * http://www.it.uc3m.es/pbasanta/asng/course_notes/data_types_es.html
 * https://docs.oracle.com/javase/8/docs/api/
+* Kernighan B., Ritchie, D. “El lenguaje de programación C”. Segunda Edicion.
 * https://informatica.uv.es/estguia/ATD/apuntes/laboratorio/Lenguaje-C.pdf
 * https://www.w3schools.com/java/java_syntax.asp
 * https://www.aprenderaprogramar.com/index.php?option=com_content&view=category&id=82&Itemid=210
-* https://javadesdecero.es/basico/operadores-en-java-ejemplos/ 
+* https://javadesdecero.es/basico/operadores-en-java-ejemplos/
+* AmericanTI.com. “Ventajas y Desventajas: Comparación de los Lenguajes C, C++ y Java. (2006).
 
 <div style="page-break-after: always;"></div>
 
 **A. Enuncie y compare distintas caracteristicas (o criterios de evaluación) de cada uno de los lenguajes asignados funcamentando cada uno con ejemplos de código.**
+
+* Simplicidad y legibilidad: Fácil de escribir y leer.
+
+El lenguaje C siempre fue distinguido como altamente expresivo y potencialmente muy económico dada su reducida cantidad de palabras claves y el poder de algunos de sus operadores (por ej, el de los punteros). Sin embargo, en la actualidad sus implementaciones tienden a tornarse oscuras e inseguras (frente a otros lenguajes).
+Por su lado, Java, si bien está basado en el lenguaje C, presenta un salto cualitativo ya que proporciona nuevas características útiles en diversos contextos. Entre estas características que aumentan la expresividad del lenguaje, se encuentran la sobrecarga de operadores, la sintaxis de clases y objetos, las excepciones que permiten procesar de modo claro los casos de errores, etc. Además elimina los punteros, lo cual no lo hace ni más ni menos expresivo, pero si lo hace más seguro.
+C no fue creado para ser sencillos de aprender, sino que fue creado principalmente para ser eficiente. Java, por el contrario, tuvo desde el principio la intención de ser un lenguaje muy fácil de comprender y utilizar, y si bien eso no significa que su aprendizaje sea rápido ni trivial, ciertamente libera al aprendiz de diversos aspectos confusos y sintaxis oscura de otros lenguajes.
+A continuación, se presenta un ejemplo en donde se ingresan dos números y se retorna cual es mayor por pantalla. Con este ejemplo, se puede evidenciar que Java es mas sencillo de comprender que C.
+
+```c
+int main()
+{
+    int n1, n2;
+    printf( "\n   Introduzca el primer n%cmero (entero): ", 163 );
+    scanf( "%d", &n1 );
+    printf( "\n   Introduzca el segundo n%cmero (entero): ", 163 );
+    scanf( "%d", &n2 );
+    if ( n1 > n2 )
+        printf( "\n   El %d es mayor.", n1 );
+    else
+        if ( n1 < n2 )
+            printf( "\n   El %d es mayor.", n2 );
+        else
+            printf( "\n   SON IGUALES" );
+}
+```
+
+```java
+public class Practica2{
+    public static void main(String[]args){    
+    Scanner teclado = new Scanner();
+    int a;
+    int b;
+    print("Ingrese el primer número: ");
+    a=teclado.nextInt();
+    print("ingrese el segundo número: ");
+    b=teclado.nextInt();
+    if(a>b) print("el número mayor es: "+a);
+    else print("el número mayor es: "+b);}
+}
+```
+
+* Claridad en los bindings
+En cuanto a la ligadura, tanto Java como C se establecen la ligadura en tiempo de compilación. 
+
+* Confiabilidad: Chequeo de tipos y manejo de excepciones
+ 
+C es conocido por ser un lenguaje de tipeo permisivo; esto quiere decir que los tipos de datos que se le asignan a las variables no requieren necesariamente que se ingresen en ellas solo esos tipos de datos. Si se declara una variable como tipo numérico y luego ingresa un carácter alfabético, C le permite hacerlo. 
+
+Por ejemplo, la expresión siguiente es válida en C:
+
+```c
+char a; /*Declaro una variable para carácter*/
+int b; /*Declaro otra variable para número enteros*/
+b=a;
+```
+
+Esta característica impone mucha más responsabilidad sobre el programador.
+En contrapartida, Java es un lenguaje fuertemente tipado lo que permite la detección del mal manejo de variables que resultan en errores de tipo. En el ejemplo anterior, Java hubiese lanzado una excepción en tiempo de ejecución.
+Por otro lado, en Java, cada vez que ocurre un error se lanza una excepción mientras que C no tiene excepciones. Los errores en C los retorna una función (en caso de que el error sea esperado) o el programa directamente se bloquea.
+
+* Soporte: Accesible para cualquiera. Debería poder ser implementado en diferentes plataformas. Existencia de medios para familiarizarse con el lenguaje
+
+El lenguaje C tradicionalmente se ha proporcionado como parte de la distribución del sistema operativo Unix siempre siguiendo los lineamientos de sus creadores (K&R) por lo que es reconocido como uno de los lenguajes más difundidos y portables de la historia, al menos, hasta los años 80.
+No obstante, presenta importantes dificultades de portabilidad, particularmente en cuanto a los siguientes aspectos:
+
+1. Características dependientes de la implementación: Lo que permite realizar fuertes optimizaciones en distintas arquitecturas, resulta con frecuencia una gran complejidad para la portabilidad. Muchos detalles importantes son dejados a criterio de quien escribe el compilador, tales como los tamaños de diversos tipos de datos, juego de caracteres, comportamiento ante ciertos errores, etc.
+2. Acceso a las librerías del SO: Las interfaces y librerías principales no han seguido un proceso de estandarización tan riguroso como el lenguaje, lo que ha traído como consecuencia diversas soluciones incompatibles para los mismos problemas. Estrictamente este no es un problema del lenguaje, sino más bien de la plataforma utilizada (por ej, las variantes de Unix)
+
+Por otro lado, Java introdujo un enfoque radical (aunque predecible) al diseñar un lenguaje prácticamente sin características dependientes del implementador, y con una extensa librería utilitaria cuya interfaz de programación está muy fuertemente estandarizada. Esto trajo consigo la famosa promesa: "write once, run everywhere" (escribir una sola vez, ejecutar en cualquier lugar) la cual ha sido muchas veces objeto de burla debido a diversos errores de implementación y especificaciones poco claras ("write once, debug everywhere".) Con todo, la portabilidad alcanzada es cualitativamente superior a la que se puede obtener en C, y se consigue de manera automática por cualquier desarrollador.
+En conclusión, si es imprescindible una máxima portabilidad a "bajo costo", la respuesta es Java.
+
+* Abstracción
+
+Java es un lenguaje de programación OO. La abstracción es uno de los pilares de este paradigma. Un objeto es una abstracción de algún hecho o ente del mundo real, con atributos que representan sus características o propiedades, y métodos que emulan su comportamiento o actividad
+Por otro lado, C es un lenguaje procedural y no hay noción de objetos en él.
+
+* Ortogonalidad
+
+El lenguaje C no es ortogonal ya que tiene dos tipos de datos: arreglos y registros (estructuras). Los registros se pueden devolver desde funciones, pero no así a los arreglos. Un miembro de una estructura puede ser cualquier tipo de datos excepto ‘void’ o una estructura del mismo tipo. Un miembro de una estructura puede ser cualquier tipo de datos excepto vacío o una estructura del mismo tipo. Un elemento de un arreglo puede ser cualquier tipo de dato excepto vacío o una función. Los parámetros pueden pasarse por valor, a menos que sean arreglos, en cuyo caso son pasados por referencia (porque la aparición de cualquier un nombre de arreglo sin un subíndice en un programa en C se interpreta para ser la dirección del primer elemento de la matriz).
+
+Por su parte Java tampoco es ortogonal. Supongamos que se quiere definir distintas variables de tipos numéricos para poder compararlas luego utilizando el operador ‘==’. En principio, existen distintas maneras de definir estas variables.
+
+```java
+Integer a = 3; Integer b = 3;
+Integer c = new Integer(3); Integer d = new Integer(3); Integer e = new Integer(2);
+int f = 3;
+```
+
+Considerando que se utiliza el entero "objeto", la semántica esperada del operador ‘==’ funciona únicamente en condiciones con "literales", con "primitivos" o con objetos creados de manera especial (polimórfica), o sea, tenemos no-ortogonalidad. Sin embargo, el lenguaje no es consecuente con esto pues el operador ‘<’ no compara referencias mientras que el operador ‘==’ sí y además la comparación con ‘==’ compara valores cuando se trata de objetos inicializados de manera polimórfica (estamos hablando del objeto Integer).  Así:
+
+```java
+if (a == b) /* Verdadero, funciona como esperado. */
+  println("a == b");
+if (b == c) /* ¡Falso, no funciona como esperado! */
+  println("b == c");
+if (c == d) /* ¡Falso, no funciona como esperado! */
+  println("c == d");
+if (e < d) /* Verdadero, funciona como esperado (con la semántica de entero a pesar de ser referencias). */
+  println("e < d");
+if (d == f) /* Verdadero, funciona como esperado. */
+  println("d == e");
+if (a == f) /* Verdadero, funciona como esperado. */
+  println("a == e");
+```
+
+* Eficiencia: Tiempo y Espacio. Esfuerzo humano. Optimización
+
+C es un lenguaje compilado, el cual posee una estructura de datos muy simple que resultan generalmente de traducción bastante directa al "lenguaje máquina", con lo cual el programador está muchas veces muy cerca de escribir en un lenguaje similar al que el CPU comprende. En muchos casos, esta simplicidad consigue que el programa tenga una excelente performance dada la simplicidad del lenguaje máquina producido.
+Java fue creado desde el inicio para ser ejecutado en cualquier clase de dispositivo o CPU, y uno de sus aspectos más interesantes es que no se compila directamente en el lenguaje máquina del CPU en uso, sino en un "pseudo lenguaje máquina" denominado "byte code". Este Java compilado en "byte code" puede ser transportado a cualquier PC en el cual se dispone de un programa especial encargado de la traducción del "byte code" al verdadero "lenguaje máquina" del CPU en uso. En otras palabras, este programa especial "interpreta" el "byte code", efectivamente ejecutando la aplicación Java original. Este programa intéprete se conoce como "Java Virtual Machine" (JVM) o "Java Runtime Environmet".
+Es evidente que un programa compilado en "byte code" en tanto debe ser, además traducido (interpretado) en lenguaje máquina, en general resulta algo más lento que un programa ya traducido al lenguaje máquina del CPU donde este paso adicional ya no se requiere.
+Un segundo inconveniente, particularmente en aplicaciones relativamente pequeñas, radica en los recursos de memoria que típicamente utiliza el Java Virtual Machine, los cuales generan alto costo en su ejecución.
+
+* Gestión de memoria
+
+En Java existe un recolector de basura, el cual libera automáticamente de la memoria los objeto que no son utilizados. Por otro lado, en C la memoria es gestionada por el programador en primera persona. Para liberar memoria debe utilizarse la sentencia free.
+
+A continuación, se presenta un cuadro resumen elaborado por la AmericanTI
+
+| CARACTERISTICA | C | JAVA |
+| Expresividad | Regular | Muy buena |
+| Expresividad | Regular | Muy buena |
+| Expresividad | Regular | Muy buena |
+| Expresividad | Regular | Muy buena |
+| Expresividad | Regular | Muy buena |
+| Expresividad | Regular | Muy buena |
+
 
 **B. Defina y compare diferentes aspectos de la sintáxis que Ud. considere. Ejemplifique.**
 
