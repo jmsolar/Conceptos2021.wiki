@@ -243,7 +243,8 @@ Java y C son similares en cuanto a su sintaxis concreta, por ej ambos lenguajes:
 - [x] requieren que las sentencias de código finalicen con un punto y coma (“;”)
 - [x] usan los mismos caracteres de la misma forma para realizar comentarios en el código
 - [x] usan la sentencia “return” para devolver un valor al final de una función
-- [x] usan los mismos operadores principales 
+- [x] usan los mismos operadores principales
+
 
 * Sintaxis Pragmática
 
@@ -259,7 +260,7 @@ Ambos lenguajes son muy similares en cuanto a su sintaxis. Comparten la mayoría
 
 Analizaremos sobre el lenguaje C los siguientes conceptos sobre variables con ejemplos prácticos para mayor entendimiento:
 
-### Nombre
+#### Nombre
 
 Los nombres de identificadores deben diferir en ortografía y mayúsculas y minúsculas de cualquier palabra clave. No se puede utilizar palabras clave propias del lenguaje como identificadores; se reservan para uso especial. Para crear un identificador, se especifica en la declaración de una variable, un tipo o una función. 
 En este ejemplo, resultado es un identificador para una variable de tipo entero y main y printf son nombres de identificador para funciones.
@@ -294,7 +295,7 @@ Los siguientes son ejemplos válidos que cumplen con las restricciones del lengu
 h count Nombre_y_Apellido temp1 take_per_page
 ```
 
-### Alcance
+#### Alcance
 
 Un identificador declarado con el especificador de clase de alamcenamiento _static _tiene una duración de almacenamiento estática. Éstos, a los cuales también se les denomina "global" tienen un almacenamiento y un valor definido para la duración de un programa. Se reserva el almacenamiento y su valor se inicializa una sola vez, antes del inicio del programa. Un identificador declarado con vinculación externa o interna también tiene una duración de almacenamiento estática.
 Un identificador declarado sin el especificador de clase de almacenamiento _static _tiene una duración de almacenamiento automática si se declara dentro de una función. Un identificador con la duración de almacenamiento automática (un "identificador local") tiene un almacenamiento y un valor definido únicamente en el bloque donde se define o se declara el identificador. A un identificador automático se le asigna nuevo almacenamiento cada vez que el programa entra en ese bloque y pierde el almacenamiento (y el valor) cuando el programa sale del bloque. Los identificadores declarados en una función sin vinculación también tienen una duración de almacenamiento automática.
@@ -348,7 +349,7 @@ void main() {
 
 * De prototipo de función: Aparece en la lista de declaraciones de parámetros (no es parte de la declaración de función). Su ámbito finaliza al final del declarador de función.
 
-### Tipo
+#### Tipo
 
 * carácteres: El tipo char se usa para almacenar el valor entero de un miembro del conjunto de caracteres que se puede representar. Ese valor entero es el código ASCII correspondiente al carácter especificado.
 Las cadenas de texto o strings son simplemente tablas de “char”, es decir, un conjunto agrupado de carácteres que forman palabras.
@@ -387,7 +388,7 @@ Existe la posibilidad de aplicar expresiones booleanas con conectores lógicos c
 | \|\| | OR | x\|\|y | verdadero si x o y son verdaderos, falso en otro caso |
 | ! | NOT | !x | verdadero si x es falso, falso si x es verdadero |
 
-### L-value y R-value
+#### L-value y R-value
 
 Las expresiones que hacen referencia a ubicaciones de memoria se denominan expresiones de “L valor”. Estás representa un valor de "localizador" de la región de almacenamiento o un valor "izquierdo", lo que implica que puede aparecer a la izquierda del signo igual ( = ). Los L valores suelen ser identificadores. Las expresiones que hacen referencia a ubicaciones modificables se denominan “L valores modificables”. No puede tener un tipo de matriz, un tipo incompleto o un tipo con el atributo const. Para que las estructuras y las uniones sean L valores modificables, no deben tener ningún miembro con el atributo const. El nombre del identificador indica una ubicación de almacenamiento, mientras que el valor de la variable es el valor almacenado en esa ubicación. Un identificador es un L valor modificable si hace referencia a una ubicación de memoria y si su tipo es aritmético, de estructura, de unión o de puntero. Por ej, si _ptr_ es un puntero a una porción de memoria, entonces *ptr es un L valor modificable que designa la región de memoria a la que apunta _ptr_.
 
