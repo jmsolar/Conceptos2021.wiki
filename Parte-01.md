@@ -373,6 +373,7 @@ Las expresiones booleanas se forman utilizando los operadores de igualdad y los 
 | == | igualdad | x==y | x es igual a y |
 | != | distinto | x!=y | x es distinto a y |
 
+
 | Operador relacional | significa | ejemplo de condición | es verdadero si |
 | ------------- | ------------- | ------------- | ------------- |
 | > | mayor | x>y | x es mayor que y |
