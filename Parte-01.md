@@ -33,6 +33,11 @@
 * https://www.aprenderaprogramar.com/index.php?option=com_content&view=category&id=82&Itemid=210
 * https://javadesdecero.es/basico/operadores-en-java-ejemplos/
 * AmericanTI.com. “Ventajas y Desventajas: Comparación de los Lenguajes C, C++ y Java. (2006).
+* https://elvex.ugr.es/decsai/c/apuntes/control.pdf
+* https://unipython.com/java/
+* http://www.it.uc3m.es/pbasanta/asng/course_notes/functions_passing_parameters_es.html
+* https://es.wikibooks.org/wiki/Programaci%C3%B3n_en_Java/Funciones
+
 
 <div style="page-break-after: always;"></div>
 
@@ -245,7 +250,6 @@ Java y C son similares en cuanto a su sintaxis concreta, por ej ambos lenguajes:
 - [x] usan la sentencia “return” para devolver un valor al final de una función
 - [x] usan los mismos operadores principales
 
-
 * Sintaxis Pragmática
 
 A nuestro entender, el código escrito en Java es ligeramente más legible que el que fue escrito en C. Sin embargo, como vimos previamente, ambos lenguajes comparten muchas cosas en común.
@@ -255,6 +259,91 @@ _Conclusión final sobre la sintaxis de ambos lenguajes_
 Ambos lenguajes son muy similares en cuanto a su sintaxis. Comparten la mayoría de sus características al momento de ser escritos, pero mantienen sus diferencias.
 
 **C. Enuncie y compare distintos aspectos semánticos (tanto de la semántica estática y dinámica) de cada uno de los lenguajes asignados.**
+
+* Semántica estática
+
+Define las restricciones sobre la estructura de los textos válidos que resulta imposible o muy difícil expresar mediante formalismos sintácticos estándar. Para los lenguajes compilados, la semántica estática básicamente incluye las reglas semánticas que se pueden verificar en el momento de compilar. Por ej, el chequeo de que cada identificador sea declarado antes de ser usado (en lenguajes que requieren tales declaraciones) o que las etiquetas en cada brazo de una estructura case sean distintas.
+
+1- Asignación y Operaciones entre variables
+
+En Java, la asignación de valores se representa con el operador “=”. Como este lenguaje posee tipado estático, debemos declarar el tipo específico de variable al declararla. Una sentencia sintácticamente válida puede ser:
+
+```java
+   int edad=20;
+```
+
+De esta forma, la variable “edad” queda seteada con el valor 20. Más tarde podríamos asignarle otro valor, siempre que sea de tipo entero (int). Existen otros operadores de asignación que además tienen una operación asociada, como pueden ser “+=”, “-=”, “*=”, “/=”, “%=” que realizan, además de la asignación del valor, una operación que se puede traducir de la siguiente manera:
+
+```java
+   int numero=10;
+numero+=30; //es equivalente a: numero=numero+30;
+```
+
+El lenguaje C también es de tipado estático, con lo cual todas las variables (y sus tipos) que vayamos a usar se deben declarar antes de su uso. Al igual que Java la asignación se realiza con el operador “=”.
+
+```java
+   char letra = 'A';
+```
+
+Los operadores de asignación en C son los mismos que en Java.
+Dado que ambos lenguajes son fuertemente tipados, no podemos realizar operaciones entre variables de distintos tipo. En ambos casos, se detectará este error durante la compilación del programa. También cabe destacar que ambos lenguajes tienen los mismos operadores incrementales y decrementales “++” y “--” respectivamente.
+
+* Estructuras de control
+
+Tanto en Java como en C existen diversas estructuras de control que permiten realizar determinadas acciones de forma repetida determinando de distintas formas sus inicios y sus finales. Debido a que la comparación de cada una de ellas sería muy extensa, sólo compararemos dos de ellas: el bucle “for” y el operador ternario "?:", que funciona como una estructura de selección if else.
+El bucle “for” tanto en Java como en C tienen la siguiente estructura:
+
+    for ([expresionInicial]; [condicion]; [expresionIncremento])
+        sentencia
+
+Ej en Java
+
+```java
+   for(int i = 100; i > 0; i--) {//Notemos que escribir i-- es lo mismo a escribir i = i - 1 
+      println(i);
+   }
+```
+
+Cuando el mismo se ejecuta, ocurre lo siguiente:
+- Si existe “expresionInicial”, se ejecuta. Esta puede contener declaraciones o inicializaciones. Si se emite, hay que tener en cuenta que las variables utilizadas para los demás espacios deben estar declaradas.
+- Se evalúa “condicion”. Si es verdadera o si se omite, devuelve “true” y se ejecuta la sentencia. Caso contrario, devuelve “false” y termina el bucle.
+Se ejecuta “expresionIncremento” y se vuelve al primer paso.
+
+Otra estructura de control que comparten Java y C es el operador ternario “?:” que proporciona una instrucción equivalente a la estructura de selección if else. La estructura de esta instrucción es la siguiente:
+
+    Expresion1  ?  Expresion2  :  Expresion3
+
+La Expresión 1 se evalúa primero. Se trata de una expresión booleana, si no lo es, se convierte explícitamente en una. Esta sólo adopta los valores 'verdadero' o 'falso'; al igual que en el condicional if, cualquier cosa distinta de 0 se considera 'verdadero', en este caso se realiza la Expresión 2, pero no la Expresión 3. Si la Expresión 1 se evalúa como 'falso', entonces se realiza la Expresión 3, pero no la Expresión 2. Las expresiones 2 y 3 tienen que ser expresiones simples, no se admite un cuerpo de instrucciones agrupadas en corchetes y separadas por punto y coma. Ej en C:
+
+```c
+  int main(void) {
+     int x;
+     printf("\nPor favor introduzca un numero entero:\n");
+     scanf("%d", &x);
+     printf( ( 0 < x) ? "\nEl numero es positivo\n":"\nEl numero no es positivo\n");
+     return 0;
+  }
+```
+
+Como podemos observar, luego de la instrucción “printf” se evalúa si la variable “x” es menor que cero. Si esto es verdadero, entonces el programa imprime “El número es positivo”. En caso de ser falso, se imprime el mensaje “El número no es positivo” (la expresión 3).
+
+* Funciones y parámetros
+
+En Java y en C, las funciones tienen la misma estructura, y es la siguiente:
+
+   tipoDeRetorno nombreFuncion ( tipoPar1 par1, tipoPar2 par2, ..., tipoParN parN) {
+      Instrucción 1;
+      Instrucción 2;
+      ...
+      Instrucción n;
+      return valorDevueltoPorLaFuncion;
+   }
+
+En caso de que la función no retorne nada, se indica “void” como tipoDeRetorno. Tanto en Java como en C, todos los parámetros de los métodos se pasan por valor. Cuando se realiza la llamada a un método, los parámetros formales (parámetros indicados en la declaración) reservan un espacio en memoria independiente y reciben los valores de los parámetros reales (parámetros indicados en la llamada al método).
+En ambos lenguajes podemos llamar funciones que están declaradas debajo del cuerpo del main, pero necesitamos declararlas con anterioridad.
+En el caso de Java, podemos diferenciar los métodos estáticos (los que pertenecen a la clase principal) de los métodos no estáticos (sólo son ejecutados en un objeto). Estos últimos son utilizados mas frecuentemente que los estáticos.
+
+* Semántica Dinámica
 
 **D. Defina una porción de código donde pueda apreciarse las características más relevantes de las variables en cuanto a sus atributos. Elija alguno de los lenguajes asignados que presente mayores posibilidades para mostrar estas características y desarrolle el ejercicio de la misma forma que se realiza en la práctica. Luego, si es necesario realice las explicaciones que permitan una mayor comprensión del ejercicio.**
 
