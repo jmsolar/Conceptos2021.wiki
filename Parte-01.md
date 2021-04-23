@@ -331,6 +331,7 @@ Como podemos observar, luego de la instrucción “printf” se evalúa si la va
 
 En Java y en C, las funciones tienen la misma estructura, y es la siguiente:
 
+```
    tipoDeRetorno nombreFuncion ( tipoPar1 par1, tipoPar2 par2, ..., tipoParN parN) {
       Instrucción 1;
       Instrucción 2;
@@ -338,6 +339,7 @@ En Java y en C, las funciones tienen la misma estructura, y es la siguiente:
       Instrucción n;
       return valorDevueltoPorLaFuncion;
    }
+```
 
 En caso de que la función no retorne nada, se indica “void” como tipoDeRetorno. Tanto en Java como en C, todos los parámetros de los métodos se pasan por valor. Cuando se realiza la llamada a un método, los parámetros formales (parámetros indicados en la declaración) reservan un espacio en memoria independiente y reciben los valores de los parámetros reales (parámetros indicados en la llamada al método).
 En ambos lenguajes podemos llamar funciones que están declaradas debajo del cuerpo del main, pero necesitamos declararlas con anterioridad.
