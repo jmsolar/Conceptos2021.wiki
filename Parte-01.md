@@ -260,12 +260,6 @@ Ambos lenguajes son muy similares en cuanto a su sintaxis. Comparten la mayoría
 
 **C. Enuncie y compare distintos aspectos semánticos (tanto de la semántica estática y dinámica) de cada uno de los lenguajes asignados.**
 
-* Semántica estática
-
-Define las restricciones sobre la estructura de los textos válidos que resulta imposible o muy difícil expresar mediante formalismos sintácticos estándar. Para los lenguajes compilados, la semántica estática básicamente incluye las reglas semánticas que se pueden verificar en el momento de compilar. Por ej, el chequeo de que cada identificador sea declarado antes de ser usado (en lenguajes que requieren tales declaraciones) o que las etiquetas en cada brazo de una estructura case sean distintas.
-
-1- Asignación y Operaciones entre variables
-
 En Java, la asignación de valores se representa con el operador “=”. Como este lenguaje posee tipado estático, debemos declarar el tipo específico de variable al declararla. Una sentencia sintácticamente válida puede ser:
 
 ```java
@@ -344,8 +338,6 @@ En Java y en C, las funciones tienen la misma estructura, y es la siguiente:
 En caso de que la función no retorne nada, se indica “void” como tipoDeRetorno. Tanto en Java como en C, todos los parámetros de los métodos se pasan por valor. Cuando se realiza la llamada a un método, los parámetros formales (parámetros indicados en la declaración) reservan un espacio en memoria independiente y reciben los valores de los parámetros reales (parámetros indicados en la llamada al método).
 En ambos lenguajes podemos llamar funciones que están declaradas debajo del cuerpo del main, pero necesitamos declararlas con anterioridad.
 En el caso de Java, podemos diferenciar los métodos estáticos (los que pertenecen a la clase principal) de los métodos no estáticos (sólo son ejecutados en un objeto). Estos últimos son utilizados mas frecuentemente que los estáticos.
-
-* Semántica Dinámica
 
 **D. Defina una porción de código donde pueda apreciarse las características más relevantes de las variables en cuanto a sus atributos. Elija alguno de los lenguajes asignados que presente mayores posibilidades para mostrar estas características y desarrolle el ejercicio de la misma forma que se realiza en la práctica. Luego, si es necesario realice las explicaciones que permitan una mayor comprensión del ejercicio.**
 
