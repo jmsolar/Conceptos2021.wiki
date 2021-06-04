@@ -37,6 +37,13 @@
 * https://unipython.com/java/
 * http://www.it.uc3m.es/pbasanta/asng/course_notes/functions_passing_parameters_es.html
 * https://es.wikibooks.org/wiki/Programaci%C3%B3n_en_Java/Funciones
+* https://es.linkfang.org/wiki/Lenguaje_de_programación_Java#Conversión_de_tipos
+* https://stackoverflow.com/questions/4124810/explain-c-fundamentally-has-a-corrupt-type-system
+* https://www.oreilly.com/library/view/java-in-a/9781449371296/ch04.html
+* https://www.ictdemy.com/c-language/basics/variables-and-the-type-system-in-the-c-language
+* https://wiki.c2.com/?CeeLanguage
+* https://javadesdecero.es/intermedio/manejo-de-excepciones/
+* https://www.w3schools.com/java/java_type_casting.asp
 
 
 <div style="page-break-after: always;"></div>
@@ -114,7 +121,7 @@ Java es un lenguaje de programación OO. La abstracción es uno de los pilares d
 
 * Ortogonalidad
 
-El lenguaje C no es ortogonal ya que tiene dos tipos de datos: arreglos y registros (estructuras). Los registros se pueden devolver desde funciones, pero no así a los arreglos. Un miembro de una estructura puede ser cualquier tipo de datos excepto ‘void’ o una estructura del mismo tipo. Un miembro de una estructura puede ser cualquier tipo de datos excepto vacío o una estructura del mismo tipo. Un elemento de un arreglo puede ser cualquier tipo de dato excepto vacío o una función. Los parámetros pueden pasarse por valor, a menos que sean arreglos, en cuyo caso son pasados por referencia (porque la aparición de cualquier un nombre de arreglo sin un subíndice en un programa en C se interpreta para ser la dirección del primer elemento de la matriz).
+El lenguaje C no es ortogonal ya que tiene 3 tipos de datos compuestos: arreglos, registros y cadenas. Los registros se pueden devolver desde funciones, pero no así a los arreglos. Un miembro de una estructura puede ser cualquier tipo de datos excepto ‘void’ o una estructura del mismo tipo. Un miembro de una estructura puede ser cualquier tipo de datos excepto vacío o una estructura del mismo tipo. Un elemento de un arreglo puede ser cualquier tipo de dato excepto vacío o una función. Los parámetros pueden pasarse por valor, a menos que sean arreglos, en cuyo caso son pasados por referencia (porque la aparición de cualquier un nombre de arreglo sin un subíndice en un programa en C se interpreta para ser la dirección del primer elemento de la matriz).
 
 Por su parte Java tampoco es ortogonal. Supongamos que se quiere definir distintas variables de tipos numéricos para poder compararlas luego utilizando el operador ‘==’. En principio, existen distintas maneras de definir estas variables.
 
@@ -279,8 +286,7 @@ El lenguaje C también es de tipado estático, con lo cual todas las variables (
    char letra = 'A';
 ```
 
-Los operadores de asignación en C son los mismos que en Java.
-Dado que ambos lenguajes son fuertemente tipados, no podemos realizar operaciones entre variables de distintos tipo. En ambos casos, se detectará este error durante la compilación del programa. También cabe destacar que ambos lenguajes tienen los mismos operadores incrementales y decrementales “++” y “--” respectivamente.
+Los operadores de asignación en C son los mismos que en Java. También cabe destacar que ambos lenguajes tienen los mismos operadores incrementales y decrementales “++” y “--” respectivamente.
 
 * Estructuras de control
 
@@ -486,6 +492,235 @@ Cualquiera de las siguientes expresiones de C pueden ser expresiones de valor L:
 * Un objeto const
 
 El término “R valor” se utiliza a veces para describir el valor de una expresión y distinguirlo de un L valor. Todos los L valores son R valores, pero no se cumple lo contrario.
+A continuación, veremos un ejemplo de código en C con el fin de demostrar las características más importantes de las variables en cuanto a sus atributos:
+
+```c
+1.int main() {
+2.    int x;
+3.    static int z;
+4.    int funA(){
+5.        int x = 10;
+6.        int y;
+7.        printf("%d",x+y);
+8.    }
+9.    printf(“fin”);
+10.    return 0;
+11.}
+```
+
+| Ident | Tipo | R-valor | Alcance | T.V. |
+| ------------- | ------------- | ------------- | ------------- | ------------- |
+| x (línea 2) | auto. | 0 | 3-5,9-11 | 1-11 |
+| z | estática | 0 | 4-11 | <1-11> |
+| funA | n/a | n/a | 4-10 | 4-7 |
+| x (línea 5) | auto. | 10 | 6-8 | 4-7 |
+| y | auto. | indef | 7-8 | 4-7 |
+
+_Aclaraciones:_
+
+* Al igual que en la práctica, el alcance de los identificadores está indicado a partir de la línea siguiente a su declaración.
+* En C, las variables estáticas y globales se inicializan con valores por defecto dependiendo del tipo (ver las variables “x (línea 2)” y la variable “z” de la línea 3), mientras que las variables locales contienen un valor basura si no son inicializadas explícitamente con un valor (ver la variable “y” de la línea 6).
+* La variable “z” tiene un tiempo de vida “<1-10>” porque esto indica que su tiempo de vida comienza antes de la línea 1, ya que es alocada previamente en compilación, y mayor que la línea 10 porque excede a la ejecución del programa.
+
+**E. Mencione y compare entre ambos lenguajes los diferentes tipos de parámetros y características de su implementación.**
+
+El lenguaje C solo permite pasar parámetros por valor. Si se desea que los cambios efectuados en una función sobre una variable afecten fuera del alcance de la función, es posible simular un paso por referencia mediante el uso de punteros. De esta manera, si a una función se le pasa como argumento la dirección de una variable, cualquier modificación que se realice en esa dirección afectará lógicamente al valor de la variable original.
+Un aspecto a tener en cuenta es que C no permite el paso de un array por valor a una función, un array siempre es pasado por “referencia”, pues en la llamada, lo que se pasa es la dirección del primer elemento del array. Por valor solo es posible pasar el valor de elementos individuales del array.
+En Java, al igual que en C, todos los parámetros se pasan por valor. Cuando se realiza la llamada a un método, los parámetros formales (parámetros indicados en la declaración) reservan un espacio en memoria independiente y reciben los valores de los parámetros reales (parámetros indicados en la llamada al método).
+Cuando parámetro es de tipo primitivo, el paso por valor significa que, durante la ejecución del método, se reserva un nuevo espacio para el parámetro formal y no se puede modificar el parámetro real durante la ejecución del método.
+Por otra parte, si el argumento es de tipo referencia (array, objeto, etc) el paso por valor significa que no puede modificarse la referencia peso si se puede realizar llamadas a los métodos del objeto y modificar el valor asignado a las variables accesibles del objeto durante la ejecución del método.
+
+
+
+**F. Analice y explique la fortaleza del sistema de tiposde cada uno de los lenguajes asignados.**
+
+En cuanto a su sistema de tipos, sabemos que ambos son lenguajes de tipado estático, pero con la diferencia de que Java es fuertemente tipado y C es débilmente tipado.
+
+¿Por qué tienen tipado estático?
+Porque tanto en Java como en C, las entidades deben tener sus tipos definidos y el compilador chequea si todos coinciden antes de ejecutar el programa (en compilación), por lo que asignar un valor de un tipo incompatible a una entidad provocaría un error.
+
+¿Por qué Java es fuertemente tipado?
+Porque posee fuertes restricciones para evitar el acceso indebido a memoria, garantizando la ausencia de errores en tiempo de ejecución. Java almacena cada objeto en una región de memoria y le coloca una etiqueta de clase a dicho objeto. Esto le permite al compilador chequear si un objeto puede o no realizar cierta operación en nuestro programa, comprobando si los tipos son compatibles antes de ejecutar el programa. Que sea fuertemente tipado (type safety) nos garantiza que los programas no harán cosas peligrosas, como tratar a punteros como si fueran números enteros o exceder el final de un arreglo. Además, las restricciones de tipado hacen posible que un módulo encapsule su estado. Esto le permite indicar cuáles de sus métodos y variables no pueden ser accedidos por fuera del código perteneciente al mismo. De esta forma, se reducen los puntos de acceso y se puede controlar mejor el acceso indebido al estado de los módulos.
+Java puede realizar operaciones entre datos de distintos tipos siempre y cuando sean compatibles. Para esto posee ciertas instrucciones que permiten al programador convertir los tipos (type-casting).
+
+Widening (automático)
+
+```java
+{
+    int x = 10;
+    int y= 5;
+    double z = x + y;
+    System.out.println(z);  // “15.0” del tipo “double”
+}
+```
+
+Narrowing (error)
+
+```java
+{     
+     int x = 10;
+     double y= 5.5;
+     int z = x + y;
+     System.out.println(z); // “error: incompatible types: possible lossy conversion from double to int”
+}
+```
+
+Narrowing (manual)
+```java
+{       
+     int x = 10;
+     double y= 5.5;
+     int z = x + (int) y;
+     System.out.println(z); // “15” del tipo “int”
+}
+```
+
+El compilador realiza “Widening” automáticamente, mientras que para hacer “Narrowing” requiere que el programador lo indique explícitamente, de lo contrario genera un error.
+
+¿Por qué C es débilmente tipado? Si bien muchas veces se cree que los lenguajes de tipado estático tienen un tipado más fuerte que los que poseen tipado dinámico, el caso de C es diferente ya que existen ciertas situaciones que demuestran la debilidad de su sistema de tipos…
+Una de estas vulnerabilidades es que permite realizar operaciones entre datos de distintos tipos sin las restricciones necesarias. Por ejemplo, podemos sumar un número entero (“int”) con un número con coma (“double”) y luego guardar el resultado en una variable del tipo “int”. Esto está mal, ya que podemos perder información del número con coma y sin embargo, el compilador no genera ningún error. 
+
+```java
+int suma = 10 + 10.5; 
+printf("%d", suma);  // imprime el número 20, es incorrecto
+```
+
+Esto se puede entender como un “Narrowing automático” del lenguaje C, generando una pérdida de información inadvertida por el compilador.
+Otro ejemplo puede ser que permite manejar punteros como si fueran números enteros, es decir, podemos sumar un puntero con un número entero. Aunque el compilador genere una advertencia, el código puede compilar sin problema, sin lanzar ninguna excepción, lo que puede generar errores en ejecución. Además, carece de controles suficientes para comprobar los límites de un arreglo y esto puede causar un grave error al intentar acceder a un arreglo fuera de sus límites. Esto nos demuestra que no existe relación entre el tiempo de ligadura y la fortaleza del sistema de tipos de un lenguaje. Es decir, no importa si el lenguaje es de tipado estático o dinámico, lo que realmente define la fortaleza de su sistema de tipos es el conjunto de restricciones que éste posee para evitar futuros errores en ejecución.
+
+**G. Enuncie las características más importantes del manejo de excepciones que presentan los lenguajes asignados.**
+
+Una excepción es un acontecimiento que ocurre durante la ejecución de un programa y que interrumpe el flujo normal de las instrucciones del programa. Algunos lenguajes no presentan mecanismos para el manejo de excepciones como Pascal, en estos casos se pueden simular este manejo de excepciones con otros recursos. Ejemplo de excepciones:
+
+    Abrir un archivo que no existe
+    Acceder a una clave de un diccionario que no existe
+    Invocar un método que no existe
+    Dividir por cero
+
+C cuenta con una característica denominada especificación de excepciones, que sirve para enumerar, en una declaración, las excepciones que puede lanzar un método. Por ej:
+
+```c
+class MiClase{
+private:
+   int FX;
+   int FY;
+   void SetX (int _X) throw (EFueraRango); // Si hay problemas se crea un objeto de clase EFueraRango
+   void SetY (int _Y) throw (EFueraRango);
+   ...
+
+// Funciones de escritura de las propiedades X e Y
+
+void TObjGraf :: SetX (int _X) throw (EFueraRango)
+{
+   ...
+   throw EFueraRango();  // Lanzar excepcion 
+}
+
+void TObjGraf :: SetY (int _Y) throw (EFueraRango)
+{
+   ...
+   throw EFueraRango();  // Lanzar excepcion
+}
+```
+
+¿Cómo capturar excepciones? El bloque con posibilidad de producir alguna excepción ("zona crítica") se encierra en un bloque _try catch_, la captura se efectúa en una instrucción catch y su procesamiento se realiza a continuación, en el bloque catch.
+
+```c
+try {
+       <bloque de instrucciones críticas>
+}
+catch (<tipo excepción1> <variable1>) {
+       <manejador 1>
+}
+catch (<tipo excepción2> <variable2>) {
+       ...
+}
+```
+
+Podemos especificar tantos bloques catch para un bloque try como deseemos, en el momento que ocurra una excepción se ejecutará el bloque catch cuya clase concuerde con la de la excepción. Si se especifica catch (...) se capturará cualquier excepción. La excepción no tiene porqué lanzarse explícitamente en el bloque try sino que puede ser consecuencia de la ejecución de una función que se ha llamado dentro de ese bloque.
+
+¿Qué sucede con las xxcepciones no tratadas? Si una excepción que fue lanzada no encuentra un manejador se llamará a la función terminate(), la cual por defecto realiza un abort(). Pero se puede definir nuestra propia función terminate() con la orden set_terminate(). Algo muy parecido ocurre si un método lanza una excepción de un tipo que no tiene listado en su especificación de excepciones, entonces se llama a la función unexpected() la cual por defecto llama a terminate(). Pero de igual manera que con terminate() podemos definir nuestra propia función unexpected() con set_unexpected().
+
+En Java:
+La forma general de los bloques de manejo de excepciones try/catch es la siguiente:
+
+```java
+try{
+  //bloque de código para monitorear errores
+ }
+catch (TipoExcepcion1 exOb){
+  //Manejador para TipoExepción1
+ }
+catch (TipoExcepcion2 exOb){
+ //Manejador para TipoExepción2
+ }
+```
+
+_TipoExcepcion_ es el tipo de excepción que ocurrió. Cuando se lanza una excepción, es atrapada por su instrucción catch correspondiente, que luego procesa la excepción. Ahora bien, puede haber más de una declaración catch asociada con un try. El tipo de la excepción determina qué declaración de captura se ejecuta. Es decir, si el tipo de excepción especificado por una instrucción catch coincide con el de la excepción, entonces se ejecuta esa instrucción de catch (y todos los demás se anulan). Cuando se detecta una excepción, exOb recibirá su valor.
+Un bloque try se puede anidar dentro de otro. Una excepción generada dentro del bloque try interno que no está atrapada por un catch asociado con este try, se propaga al bloque try externo. Por ejemplo, la excepción ArrayIndexOutOfBoundsException no es capturada por el catch interno, sino por el catch externo:
+
+```java
+// Uso de un bloque try anidado
+public class TryAnidado{
+    public static void main(String[] args) {
+        int nums[]={4,8,16,32,64,128,256,512};
+        int denom[]={2,0,4,4,0,8};
+
+        try { //try externo
+            for (int i = 0; i < nums.length; i++) {
+                try { //try anidado
+                    System.out.println(nums + " / " + denom + " es " + nums / denom);
+                } catch (ArithmeticException exc) {
+                    //Capturando la excepción
+                    System.out.println("No se puede dividir por cero!");
+                }
+            }
+        }
+        catch (ArrayIndexOutOfBoundsException exc) {
+                    //Capturando la excepción
+                    System.out.println("Alguna excepción ocurrió.");
+                    System.out.println("ERROR: Programa terminado.");
+                }
+            }
+        }
+```
+
+```
+Salida:
+
+4 / 2 es 2
+No se puede dividir por cero!
+16 / 4 es 4
+32 / 4 es 8
+No se puede dividir por cero!
+128 / 8 es 16
+Alguna excepción ocurrió.
+ERROR: Programa terminado.
+```
+
+En este ejemplo, una excepción que puede ser manejada por el try interno, en este caso, un error de división por cero, permite que el programa continúe. Sin embargo, un error de límite de un arreglo es capturado por la try externo, lo que hace que el programa finalice. Por lo general los bloques try anidados se usan para permitir que las diferentes categorías de errores se manejen de diferentes maneras. Algunos tipos de errores son severos y no se pueden solucionar. Algunos son menores y pueden manejarse de inmediato.
+
+* Uso de finally
+
+Al ejecutar el código catch de una excepción este finaliza y abandona la función actual, pero muchas veces esto puede provocar por ej: dejar conexiones abiertas a la base de datos, es decir, tener la sesión en ejecución; dejar archivos abiertos, etc. Para estos casos, es bueno contar con alguna instrucción a nivel del try catch que nos permita aún habiendo levantado una excepción, ejecutar un bloque adicional. Para ello hacemos uso de _finally_, que se ejecutara si o si. Para especificar un bloque de código a ejecutar cuando se sale de un bloque try/catch, definimos lo siguiente:
+
+```java
+try{
+   //bloque de código para monitorear errores
+}
+catch(TipoExcepcion1 exOb){
+   //manejador para TipoExcepcion1
+}
+catch(TipoExcepcion2 exOb){
+   //manejador para TipoExcepcion2
+}
+   //...
+finally{
+   //código final
+}
+```
+
+El bloque finally se ejecutará siempre que la ejecución abandone un bloque try/catch, sin importar las condiciones que lo causen. Es decir, si el bloque try finaliza normalmente, o debido a una excepción, el último código ejecutado es el definido por finally. Además se ejecuta si algún código dentro del bloque try o cualquiera de sus declaraciones catch retorna del método.
 
 **H. Conclusión sobre los lenguajes: Realice una entrevista a un usuario/s experimentado de los lenguajes asignados con el fin de obtener una opinión acerca del lenguaje respecto de los temas tratados en el trabajo. Esta conclusión no debe superar una carilla.**
 
@@ -526,3 +761,9 @@ C no cuenta con pasaje de parámetros por referencia (siempre es por copia), por
 
 _5 - ¿Considera como concepto de seguridad el hecho de que una variable conozca su tipo de dato antes de la ejecución del programa?_
 Creo que ahí la seguridad está dada por el hecho que eso permite al compilador hacer una serie de chequeos estáticos sobre el código y detectar algunos de los posibles bugs que pueda haber.
+
+**I. Conclusión sobre el trabajo: Realice una conclusión mencionando los aportes que le generó la realización del trabajo en comparación con sus conocimientos previos de los lenguajes asignados.**
+
+Al realizar ambos trabajos provistos por la cátedra, llegamos a la conclusión de que ambos nos han enseñado a entender los conceptos básicos de cómo analizar el funcionamiento y características de un lenguaje de programación. Sin embargo creemos que el aprendizaje profundo es obtenido con el tiempo, en base a experiencia y sobre todo de la cantidad de código escrito. A medida que nos vamos enfrentando a diferentes problemas, vamos conociendo mejor el lenguaje y podemos tomar cada característica para aplicarla de la mejor forma. 
+Por otra parte cada aspecto que brinde es importante a la hora de seleccionar un lenguaje para llevar a cabo un proyecto de principio a fin, por esta razón el aprendizaje en cuanto, por ejemplo, a tipos de datos, restricciones en las operaciones por cada tipo, modos de ejecución (compilación o interpretación), curva de aprendizaje, portabilidad, documentación oficial y foros; estos aspectos y muchos más nos presentan mayor base de conocimiento para realizar una elección más óptima y ajustada a la necesidad inicial: poder desarrollar software y dar solución a un problema mediante esta herramienta.
+Podemos concluir entonces que la elección de un buen lenguaje basados en el conocimiento del mismo ya sea por investigación o experiencia previa nos garantiza, en cierta forma, gran parte del éxito del producto final y en consecuencia un cliente satisfecho.
