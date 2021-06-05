@@ -64,8 +64,8 @@ int main() {
     scanf("%d", &n2);
     if (n1 > n2) printf("\n   El %d es mayor.", n1);
     else
-        if (n1 < n2)printf("\n   El %d es mayor.", n2);
-        elseprintf("\n   SON IGUALES");
+        if (n1 < n2) printf("\n   El %d es mayor.", n2);
+        else printf("\n   SON IGUALES");
 }
 ```
 
@@ -95,7 +95,7 @@ Por ejemplo, la expresión siguiente es válida en C:
 ```c
    char a; /*Declaro una variable para carácter*/
    int b; /*Declaro otra variable para número enteros*/
-b=a;
+   b=a;
 ```
 
 Esta característica impone mucha más responsabilidad sobre el programador. En contrapartida, Java es un lenguaje fuertemente tipado lo que permite la detección del mal manejo de variables que resultan en errores de tipo. En el ejemplo anterior, Java hubiese lanzado una excepción en tiempo de ejecución. Por otro lado, en Java, cada vez que ocurre un error se lanza una excepción mientras que C no tiene excepciones. Los errores en C los retorna una función (en caso de que el error sea esperado) o el programa directamente se bloquea.
@@ -130,10 +130,8 @@ Considerando que se utiliza el entero "objeto", la semántica esperada del opera
 ```java
    if (a == b) /* Verdadero, funciona como esperado */ println("a == b");
    if (b == c) /* Falso, no funciona como esperado */ println("b == c");
-   if (c == d) /* Falso, no funciona como esperado */ println("c == d");
    if (e < d) /* Verdadero, funciona como esperado (con la semántica de entero a pesar de ser referencias) */ println("e < d");
    if (d == f) /* Verdadero, funciona como esperado */ println("d == e");
-   if (a == f) /* Verdadero, funciona como esperado */ println("a == e");
 ```
 
 * Eficiencia: Tiempo y Espacio. Esfuerzo humano. Optimización
@@ -253,18 +251,14 @@ Java y C son similares en cuanto a su sintaxis concreta, por ej ambos lenguajes:
 
 * Sintaxis Pragmática
 
-A nuestro entender, el código escrito en Java es ligeramente más legible que el que fue escrito en C. Sin embargo, como vimos previamente, ambos lenguajes comparten muchas cosas en común.
-Tanto en C como en Java, se pueden omitir los corchetes que delimitan el cuerpo de un bloque de código, si éste contiene sólo una sentencia. Esto puede conducir a errores al momento de modificar el código, por ejemplo agregando una sentencia en el mismo bloque y olvidando agregar los corchetes.
-
-_Conclusión final sobre la sintaxis de ambos lenguajes_
-Ambos lenguajes son muy similares en cuanto a su sintaxis. Comparten la mayoría de sus características al momento de ser escritos, pero mantienen sus diferencias.
+A nuestro entender, el código escrito en Java es ligeramente más legible que el que fue escrito en C. Sin embargo, como vimos previamente, ambos lenguajes comparten muchas cosas en común. Tanto en C como en Java, se pueden omitir los corchetes que delimitan el cuerpo de un bloque de código, si éste contiene sólo una sentencia. Esto puede conducir a errores al momento de modificar el código, por ejemplo agregando una sentencia en el mismo bloque y olvidando agregar los corchetes.
 
 **C. Enuncie y compare distintos aspectos semánticos (tanto de la semántica estática y dinámica) de cada uno de los lenguajes asignados.**
 
 En Java, la asignación de valores se representa con el operador “=”. Como este lenguaje posee tipado estático, debemos declarar el tipo específico de variable al declararla. Una sentencia sintácticamente válida puede ser:
 
 ```java
-   int edad=20;
+   int edad = 20;
 ```
 
 De esta forma, la variable “edad” queda seteada con el valor 20. Más tarde podríamos asignarle otro valor, siempre que sea de tipo entero (int). Existen otros operadores de asignación que además tienen una operación asociada, como pueden ser “+=”, “-=”, “*=”, “/=”, “%=” que realizan, además de la asignación del valor, una operación que se puede traducir de la siguiente manera:
@@ -360,8 +354,7 @@ _Identificador_
 * Identificador dígito
 * Identificador no dígito
 
-El primer carácter debe ser _no dígito_. ANSI permite seis caracteres significativos en el nombre de un identificador externo y 31 para los nombres de identificadores internos (dentro de una función). Los identificadores externos (los declarados en el ámbito global o declarados con la clase de almacenamiento extern) pueden estar sujetos a restricciones de nomenclatura adicionales, porque estos identificadores se tienen que procesar con otro software, tal como vinculadores.
-El compilador considera que las mayúsculas y minúsculas son caracteres distintos. Esta característica permite crear identificadores distintos que tienen la misma ortografía pero distintas mayúsculas y minúsculas. Por ejemplo, cada uno de los identificadores siguientes es único:
+El primer carácter debe ser _no dígito_. ANSI permite seis caracteres significativos en el nombre de un identificador externo y 31 para los nombres de identificadores internos (dentro de una función). Los identificadores externos (los declarados en el ámbito global o declarados con la clase de almacenamiento extern) pueden estar sujetos a restricciones de nomenclatura adicionales, porque estos identificadores se tienen que procesar con otro software, tal como vinculadores. El compilador considera que las mayúsculas y minúsculas son caracteres distintos. Esta característica permite crear identificadores distintos que tienen la misma ortografía pero distintas mayúsculas y minúsculas. Por ejemplo, cada uno de los identificadores siguientes es único:
 
 ```c
 add ADD Add aDD
@@ -375,8 +368,7 @@ h count Nombre_y_Apellido temp1 take_per_page
 
 #### Alcance
 
-Un identificador declarado con el especificador de clase de alamcenamiento _static _tiene una duración de almacenamiento estática. Éstos, a los cuales también se les denomina "global" tienen un almacenamiento y un valor definido para la duración de un programa. Se reserva el almacenamiento y su valor se inicializa una sola vez, antes del inicio del programa. Un identificador declarado con vinculación externa o interna también tiene una duración de almacenamiento estática.
-Un identificador declarado sin el especificador de clase de almacenamiento _static _tiene una duración de almacenamiento automática si se declara dentro de una función. Un identificador con la duración de almacenamiento automática (un "identificador local") tiene un almacenamiento y un valor definido únicamente en el bloque donde se define o se declara el identificador. A un identificador automático se le asigna nuevo almacenamiento cada vez que el programa entra en ese bloque y pierde el almacenamiento (y el valor) cuando el programa sale del bloque. Los identificadores declarados en una función sin vinculación también tienen una duración de almacenamiento automática.
+Un identificador declarado con el especificador de clase de alamcenamiento _static _tiene una duración de almacenamiento estática. Éstos, a los cuales también se les denomina "global" tienen un almacenamiento y un valor definido para la duración de un programa. Se reserva el almacenamiento y su valor se inicializa una sola vez, antes del inicio del programa. Un identificador declarado con vinculación externa o interna también tiene una duración de almacenamiento estática. Un identificador declarado sin el especificador de clase de almacenamiento _static _tiene una duración de almacenamiento automática si se declara dentro de una función. Un identificador con la duración de almacenamiento automática (un "identificador local") tiene un almacenamiento y un valor definido únicamente en el bloque donde se define o se declara el identificador. A un identificador automático se le asigna nuevo almacenamiento cada vez que el programa entra en ese bloque y pierde el almacenamiento (y el valor) cuando el programa sale del bloque. Los identificadores declarados en una función sin vinculación también tienen una duración de almacenamiento automática.
 
 ##### Reglas de alcance - globales (estáticas) / locales (automáticas)
 
@@ -515,8 +507,7 @@ _Aclaraciones:_
 
 El lenguaje C solo permite pasar parámetros por valor. Si se desea que los cambios efectuados en una función sobre una variable afecten fuera del alcance de la función, es posible simular un paso por referencia mediante el uso de punteros. De esta manera, si a una función se le pasa como argumento la dirección de una variable, cualquier modificación que se realice en esa dirección afectará lógicamente al valor de la variable original.
 Un aspecto a tener en cuenta es que C no permite el paso de un array por valor a una función, un array siempre es pasado por “referencia”, pues en la llamada, lo que se pasa es la dirección del primer elemento del array. Por valor solo es posible pasar el valor de elementos individuales del array.
-En Java, al igual que en C, todos los parámetros se pasan por valor. Cuando se realiza la llamada a un método, los parámetros formales (parámetros indicados en la declaración) reservan un espacio en memoria independiente y reciben los valores de los parámetros reales (parámetros indicados en la llamada al método).
-Cuando parámetro es de tipo primitivo, el paso por valor significa que, durante la ejecución del método, se reserva un nuevo espacio para el parámetro formal y no se puede modificar el parámetro real durante la ejecución del método. Por otra parte, si el argumento es de tipo referencia (array, objeto, etc) el paso por valor significa que no puede modificarse la referencia peso si se puede realizar llamadas a los métodos del objeto y modificar el valor asignado a las variables accesibles del objeto durante la ejecución del método.
+En Java, al igual que en C, todos los parámetros se pasan por valor. Cuando se realiza la llamada a un método, los parámetros formales (parámetros indicados en la declaración) reservan un espacio en memoria independiente y reciben los valores de los parámetros reales (parámetros indicados en la llamada al método). Cuando parámetro es de tipo primitivo, el paso por valor significa que, durante la ejecución del método, se reserva un nuevo espacio para el parámetro formal y no se puede modificar el parámetro real durante la ejecución del método. Por otra parte, si el argumento es de tipo referencia (array, objeto, etc) el paso por valor significa que no puede modificarse la referencia peso si se puede realizar llamadas a los métodos del objeto y modificar el valor asignado a las variables accesibles del objeto durante la ejecución del método.
 
 ```c
 void Alfa(int *val,float pos) {
@@ -569,11 +560,9 @@ Despues: 10 60 70
 
 En cuanto a su sistema de tipos, sabemos que ambos son lenguajes de tipado estático, pero con la diferencia de que Java es fuertemente tipado y C es débilmente tipado.
 
-¿Por qué tienen tipado estático?
-Porque tanto en Java como en C, las entidades deben tener sus tipos definidos y el compilador chequea si todos coinciden antes de ejecutar el programa (en compilación), por lo que asignar un valor de un tipo incompatible a una entidad provocaría un error.
+¿Por qué tienen tipado estático? Porque tanto en Java como en C, las entidades deben tener sus tipos definidos y el compilador chequea si todos coinciden antes de ejecutar el programa (en compilación), por lo que asignar un valor de un tipo incompatible a una entidad provocaría un error.
 
-¿Por qué Java es fuertemente tipado?
-Porque posee fuertes restricciones para evitar el acceso indebido a memoria, garantizando la ausencia de errores en tiempo de ejecución. Java almacena cada objeto en una región de memoria y le coloca una etiqueta de clase a dicho objeto. Esto le permite al compilador chequear si un objeto puede o no realizar cierta operación en nuestro programa, comprobando si los tipos son compatibles antes de ejecutar el programa. Que sea fuertemente tipado (type safety) nos garantiza que los programas no harán cosas peligrosas, como tratar a punteros como si fueran números enteros o exceder el final de un arreglo. Además, las restricciones de tipado hacen posible que un módulo encapsule su estado. Esto le permite indicar cuáles de sus métodos y variables no pueden ser accedidos por fuera del código perteneciente al mismo. De esta forma, se reducen los puntos de acceso y se puede controlar mejor el acceso indebido al estado de los módulos. También puede realizar operaciones entre datos de distintos tipos siempre y cuando sean compatibles. Para esto posee ciertas instrucciones que permiten al programador convertir los tipos (type-casting).
+¿Por qué Java es fuertemente tipado? Porque posee fuertes restricciones para evitar el acceso indebido a memoria, garantizando la ausencia de errores en tiempo de ejecución. Java almacena cada objeto en una región de memoria y le coloca una etiqueta de clase a dicho objeto. Esto le permite al compilador chequear si un objeto puede o no realizar cierta operación en nuestro programa, comprobando si los tipos son compatibles antes de ejecutar el programa. Que sea fuertemente tipado (type safety) nos garantiza que los programas no harán cosas peligrosas, como tratar a punteros como si fueran números enteros o exceder el final de un arreglo. Además, las restricciones de tipado hacen posible que un módulo encapsule su estado. Esto le permite indicar cuáles de sus métodos y variables no pueden ser accedidos por fuera del código perteneciente al mismo. De esta forma, se reducen los puntos de acceso y se puede controlar mejor el acceso indebido al estado de los módulos. También puede realizar operaciones entre datos de distintos tipos siempre y cuando sean compatibles. Para esto posee ciertas instrucciones que permiten al programador convertir los tipos (type-casting).
 
 Widening (automático)
 
@@ -602,7 +591,7 @@ Una de estas vulnerabilidades es que permite realizar operaciones entre datos de
 ```
 
 Esto se puede entender como un “Narrowing automático” del lenguaje C, generando una pérdida de información inadvertida por el compilador.
-Otro ejemplo puede ser que permite manejar punteros como si fueran números enteros, es decir, podemos sumar un puntero con un número entero. Aunque el compilador genere una advertencia, el código puede compilar sin problema, sin lanzar ninguna excepción, lo que puede generar errores en ejecución. Además, carece de controles suficientes para comprobar los límites de un arreglo y esto puede causar un grave error al intentar acceder a un arreglo fuera de sus límites. Esto nos demuestra que no existe relación entre el tiempo de ligadura y la fortaleza del sistema de tipos de un lenguaje. Es decir, no importa si el lenguaje es de tipado estático o dinámico, lo que realmente define la fortaleza de su sistema de tipos es el conjunto de restricciones que éste posee para evitar futuros errores en ejecución.
+Otro ejemplo puede ser que permite manejar punteros como si fueran números enteros, es decir, podemos sumar un puntero con un número entero. Aunque el compilador genere una advertencia, el código puede compilar sin problema, sin lanzar ninguna excepción, lo que puede generar errores en ejecución. Además, carece de controles suficientes para comprobar los límites de un arreglo y esto puede causar un grave error al intentar acceder a un arreglo fuera de sus límites.
 
 **G. Enuncie las características más importantes del manejo de excepciones que presentan los lenguajes asignados.**
 
@@ -678,8 +667,7 @@ public class TryAnidado {
         }
         catch (ArrayIndexOutOfBoundsException exc) {
                     //Capturando la excepción
-                    System.out.println("Alguna excepción ocurrió.");
-                    System.out.println("ERROR: Programa terminado.");
+                    System.out.println("Alguna excepción ocurrió."); System.out.println("ERROR: Programa terminado.");
                 }
             }
         }
