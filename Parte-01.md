@@ -126,9 +126,7 @@ El lenguaje C no es ortogonal ya que tiene 3 tipos de datos compuestos: arreglos
 Por su parte Java tampoco es ortogonal. Supongamos que se quiere definir distintas variables de tipos numéricos para poder compararlas luego utilizando el operador ‘==’. En principio, existen distintas maneras de definir estas variables.
 
 ```java
-Integer a = 3; Integer b = 3;
-Integer c = new Integer(3); Integer d = new Integer(3); Integer e = new Integer(2);
-int f = 3;
+Integer a = 3; Integer b = 3; Integer c = new Integer(3); Integer d = new Integer(3); Integer e = new Integer(2); int f = 3;
 ```
 
 Considerando que se utiliza el entero "objeto", la semántica esperada del operador ‘==’ funciona únicamente en condiciones con "literales", con "primitivos" o con objetos creados de manera especial (polimórfica), o sea, tenemos no-ortogonalidad. Sin embargo, el lenguaje no es consecuente con esto pues el operador ‘<’ no compara referencias mientras que el operador ‘==’ sí y además la comparación con ‘==’ compara valores cuando se trata de objetos inicializados de manera polimórfica (estamos hablando del objeto Integer).  Así:
@@ -276,8 +274,7 @@ En Java, la asignación de valores se representa con el operador “=”. Como e
 De esta forma, la variable “edad” queda seteada con el valor 20. Más tarde podríamos asignarle otro valor, siempre que sea de tipo entero (int). Existen otros operadores de asignación que además tienen una operación asociada, como pueden ser “+=”, “-=”, “*=”, “/=”, “%=” que realizan, además de la asignación del valor, una operación que se puede traducir de la siguiente manera:
 
 ```java
-   int numero=10;
-numero+=30; //es equivalente a: numero=numero+30;
+   int numero=10; numero+=30; //es equivalente a: numero=numero+30;
 ```
 
 El lenguaje C también es de tipado estático, con lo cual todas las variables (y sus tipos) que vayamos a usar se deben declarar antes de su uso. Al igual que Java la asignación se realiza con el operador “=”.
@@ -299,7 +296,7 @@ El bucle “for” tanto en Java como en C tienen la siguiente estructura:
 Ej en Java
 
 ```java
-   for(int i = 100; i > 0; i--) {//Notemos que escribir i-- es lo mismo a escribir i = i - 1 
+   for(int i = 100; i > 0; i--) { //Notemos que escribir i-- es lo mismo a escribir i = i - 1 
       println(i);
    }
 ```
@@ -334,7 +331,6 @@ En Java y en C, las funciones tienen la misma estructura, y es la siguiente:
 ```
    tipoDeRetorno nombreFuncion ( tipoPar1 par1, tipoPar2 par2, ..., tipoParN parN) {
       Instrucción 1;
-      Instrucción 2;
       ...
       Instrucción n;
       return valorDevueltoPorLaFuncion;
@@ -527,25 +523,20 @@ _Aclaraciones:_
 El lenguaje C solo permite pasar parámetros por valor. Si se desea que los cambios efectuados en una función sobre una variable afecten fuera del alcance de la función, es posible simular un paso por referencia mediante el uso de punteros. De esta manera, si a una función se le pasa como argumento la dirección de una variable, cualquier modificación que se realice en esa dirección afectará lógicamente al valor de la variable original.
 Un aspecto a tener en cuenta es que C no permite el paso de un array por valor a una función, un array siempre es pasado por “referencia”, pues en la llamada, lo que se pasa es la dirección del primer elemento del array. Por valor solo es posible pasar el valor de elementos individuales del array.
 En Java, al igual que en C, todos los parámetros se pasan por valor. Cuando se realiza la llamada a un método, los parámetros formales (parámetros indicados en la declaración) reservan un espacio en memoria independiente y reciben los valores de los parámetros reales (parámetros indicados en la llamada al método).
-Cuando parámetro es de tipo primitivo, el paso por valor significa que, durante la ejecución del método, se reserva un nuevo espacio para el parámetro formal y no se puede modificar el parámetro real durante la ejecución del método.
-Por otra parte, si el argumento es de tipo referencia (array, objeto, etc) el paso por valor significa que no puede modificarse la referencia peso si se puede realizar llamadas a los métodos del objeto y modificar el valor asignado a las variables accesibles del objeto durante la ejecución del método.
+Cuando parámetro es de tipo primitivo, el paso por valor significa que, durante la ejecución del método, se reserva un nuevo espacio para el parámetro formal y no se puede modificar el parámetro real durante la ejecución del método. Por otra parte, si el argumento es de tipo referencia (array, objeto, etc) el paso por valor significa que no puede modificarse la referencia peso si se puede realizar llamadas a los métodos del objeto y modificar el valor asignado a las variables accesibles del objeto durante la ejecución del método.
 
 ```c
 void Alfa(int *val,float pos)
 {
-*val=5;
-pos=7.7;
-return;
+*val=5; pos=7.7; return;
 }
 void Beta(int val,float *pos)
 {
-val=10;
-*pos=14.7;
+val=10; *pos=14.7;
 }
 int main(void)
 {
-int a=6;
-float b=9.87;
+int a=6; float b=9.87;
 printf(“Al principio valen a=%d b=%f\n”,a,b);
 Alfa(&a,b);
 printf(“Después de Alfa valen a=%d b=%f\n”,a,b);
@@ -565,20 +556,13 @@ Después de Beta valen a=5 b=14.7
 ```java
 public class Parametros {
     public static void main (String [] args ) {
-        int n;
-int [] v = new int[2];
-        n=10;
-        v[0]=20;
-        v[1]=30;
- 
+        int n; int [] v = new int[2]; n=10; v[0]=20; v[1]=30;
         System.out.println("Antes:   " + n + " " + v[0] +" "+ v[1]);
         cambiar(n, v);
         System.out.println("Después: " + n + " " + v[0] +" "+ v[1]);
     }
     public static void cambiar (int a, int [] b) {
-        a = 50;
-        b[0] = 60; 
-        b[1] = 70;
+        a = 50; b[0] = 60;  b[1] = 70;
         System.out.println("Dentro: " + a + " " + b[0] +" "+ b[1]);
     }
 } 
@@ -606,9 +590,7 @@ Widening (automático)
 
 ```java
 {
-    int x = 10;
-    int y= 5;
-    double z = x + y;
+    int x = 10; int y= 5; double z = x + y;
     System.out.println(z);  // “15.0” del tipo “double”
 }
 ```
@@ -617,9 +599,7 @@ Narrowing (error)
 
 ```java
 {     
-     int x = 10;
-     double y= 5.5;
-     int z = x + y;
+     int x = 10; double y= 5.5; int z = x + y;
      System.out.println(z); // “error: incompatible types: possible lossy conversion from double to int”
 }
 ```
@@ -627,9 +607,7 @@ Narrowing (error)
 Narrowing (manual)
 ```java
 {       
-     int x = 10;
-     double y= 5.5;
-     int z = x + (int) y;
+     int x = 10; double y= 5.5; int z = x + (int) y;
      System.out.println(z); // “15” del tipo “int”
 }
 ```
@@ -661,8 +639,7 @@ C cuenta con una característica denominada especificación de excepciones, que 
 ```c
 class MiClase{
 private:
-   int FX;
-   int FY;
+   int FX; int FY;
    void SetX (int _X) throw (EFueraRango); // Si hay problemas se crea un objeto de clase EFueraRango
    void SetY (int _Y) throw (EFueraRango);
    ...
@@ -722,8 +699,7 @@ Un bloque try se puede anidar dentro de otro. Una excepción generada dentro del
 // Uso de un bloque try anidado
 public class TryAnidado{
     public static void main(String[] args) {
-        int nums[]={4,8,16,32,64,128,256,512};
-        int denom[]={2,0,4,4,0,8};
+        int nums[]={4,8,16,32,64,128,256,512}; int denom[]={2,0,4,4,0,8};
 
         try { //try externo
             for (int i = 0; i < nums.length; i++) {
