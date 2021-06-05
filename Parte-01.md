@@ -421,8 +421,7 @@ void main() {
 
 #### Tipo
 
-* carácteres: El tipo char se usa para almacenar el valor entero de un miembro del conjunto de caracteres que se puede representar. Ese valor entero es el código ASCII correspondiente al carácter especificado.
-Las cadenas de texto o strings son simplemente tablas de “char”, es decir, un conjunto agrupado de carácteres que forman palabras.
+* carácteres: El tipo char se usa para almacenar el valor entero de un miembro del conjunto de caracteres que se puede representar. Ese valor entero es el código ASCII correspondiente al carácter especificado. Las cadenas de texto o strings son simplemente tablas de “char”, es decir, un conjunto agrupado de carácteres que forman palabras.
 
 Algunas operaciones posibles
 
@@ -472,8 +471,7 @@ Cualquiera de las siguientes expresiones de C pueden ser expresiones de valor L:
 * Una expresión de L valor entre paréntesis
 * Un objeto const
 
-El término “R valor” se utiliza a veces para describir el valor de una expresión y distinguirlo de un L valor. Todos los L valores son R valores, pero no se cumple lo contrario.
-A continuación, veremos un ejemplo de código en C con el fin de demostrar las características más importantes de las variables en cuanto a sus atributos:
+El término “R valor” se utiliza a veces para describir el valor de una expresión y distinguirlo de un L valor. Todos los L valores son R valores, pero no se cumple lo contrario. A continuación, veremos un ejemplo de código en C con el fin de demostrar las características más importantes de las variables en cuanto a sus atributos:
 
 ```c
 1.int main() {
@@ -528,10 +526,8 @@ int main(void) {
 
 Este programa mostrara en pantalla:
 
-```c
-   Al principio valen a=6 b=9.87
-   Después de Alfa valen a=5 b=9.87
-   Después de Beta valen a=5 b=14.7
+```
+   Al principio valen a=6 b=9.87. Después de Alfa valen a=5 b=9.87. Después de Beta valen a=5 b=14.7
 ```
 
 ```java
@@ -550,10 +546,9 @@ public class Parametros {
 ```
 
 La ejecución del código anterior origina la siguiente salida por pantalla:
+
 ```
-Antes:   10 20 30
-Dentro:  50 60 70
-Despues: 10 60 70
+Antes:   10 20 30. Dentro:  50 60 70. Despues: 10 60 70
 ```
 
 **F. Analice y explique la fortaleza del sistema de tipos de cada uno de los lenguajes asignados.**
@@ -635,7 +630,7 @@ void TObjGraf :: SetY (int _Y) throw (EFueraRango) {
 
 Podemos especificar tantos bloques catch para un bloque try como deseemos, en el momento que ocurra una excepción se ejecutará el bloque catch cuya clase concuerde con la de la excepción. Si se especifica catch (...) se capturará cualquier excepción. La excepción no tiene porqué lanzarse explícitamente en el bloque try sino que puede ser consecuencia de la ejecución de una función que se ha llamado dentro de ese bloque.
 
-¿Qué sucede con las xxcepciones no tratadas? Si una excepción que fue lanzada no encuentra un manejador se llamará a la función terminate(), la cual por defecto realiza un abort(). Pero se puede definir nuestra propia función terminate() con la orden set_terminate(). Algo muy parecido ocurre si un método lanza una excepción de un tipo que no tiene listado en su especificación de excepciones, entonces se llama a la función unexpected() la cual por defecto llama a terminate(). Pero de igual manera que con terminate() podemos definir nuestra propia función unexpected() con set_unexpected().
+¿Qué sucede con las excepciones no tratadas? Si no encuentra un manejador se llamará a la función terminate(), la cual por defecto realiza un abort(). Pero se puede definir nuestra propia función terminate() con la orden set_terminate(). Algo muy parecido ocurre si un método lanza una excepción de un tipo que no tiene listado en su especificación de excepciones, entonces se llama a la función unexpected() la cual por defecto llama a terminate(). Pero de igual manera que con terminate() podemos definir nuestra propia función unexpected() con set_unexpected().
 
 En Java:
 La forma general de los bloques de manejo de excepciones try/catch es la siguiente:
@@ -646,8 +641,7 @@ La forma general de los bloques de manejo de excepciones try/catch es la siguien
    catch (TipoExcepcion2 exOb){ //Manejador para TipoExepción2 }
 ```
 
-_TipoExcepcion_ es el tipo de excepción que ocurrió. Cuando se lanza una excepción, es atrapada por su instrucción catch correspondiente, que luego procesa la excepción. Ahora bien, puede haber más de una declaración catch asociada con un try. El tipo de la excepción determina qué declaración de captura se ejecuta. Es decir, si el tipo de excepción especificado por una instrucción catch coincide con el de la excepción, entonces se ejecuta esa instrucción de catch (y todos los demás se anulan). Cuando se detecta una excepción, exOb recibirá su valor.
-Un bloque try se puede anidar dentro de otro. Una excepción generada dentro del bloque try interno que no está atrapada por un catch asociado con este try, se propaga al bloque try externo. Por ejemplo, la excepción ArrayIndexOutOfBoundsException no es capturada por el catch interno, sino por el catch externo:
+_TipoExcepcion_ es el tipo de excepción que ocurrió. Cuando se lanza una excepción, es atrapada por su instrucción catch correspondiente, que luego procesa la excepción. Ahora bien, puede haber más de una declaración catch asociada con un try. El tipo de la excepción determina qué declaración de captura se ejecuta. Es decir, si el tipo de excepción especificado por una instrucción catch coincide con el de la excepción, entonces se ejecuta esa instrucción de catch (y todos los demás se anulan). Cuando se detecta una excepción, exOb recibirá su valor. Un bloque try se puede anidar dentro de otro. Una excepción generada dentro del bloque try interno que no está atrapada por un catch asociado con este try, se propaga al bloque try externo. Por ejemplo, la excepción ArrayIndexOutOfBoundsException no es capturada por el catch interno, sino por el catch externo:
 
 ```java
 // Uso de un bloque try anidado
@@ -700,7 +694,7 @@ Al ejecutar el código catch de una excepción este finaliza y abandona la funci
 finally { //código final }
 ```
 
-El bloque finally se ejecutará siempre que la ejecución abandone un bloque try/catch, sin importar las condiciones que lo causen. Es decir, si el bloque try finaliza normalmente, o debido a una excepción, el último código ejecutado es el definido por finally. Además se ejecuta si algún código dentro del bloque try o cualquiera de sus declaraciones catch retorna del método.
+El bloque finally se ejecutará siempre que la ejecución abandone un bloque try/catch, sin importar las condiciones que lo causen. Es decir, si el bloque try finaliza normalmente, o debido a una excepción, el último código ejecutado es el definido por finally.
 
 **H. Conclusión sobre los lenguajes: Realice una entrevista a un usuario/s experimentado de los lenguajes asignados con el fin de obtener una opinión acerca del lenguaje respecto de los temas tratados en el trabajo. Esta conclusión no debe superar una carilla.**
 
