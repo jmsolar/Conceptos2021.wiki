@@ -704,46 +704,43 @@ El bloque finally se ejecutará siempre que la ejecución abandone un bloque try
 
 **H. Conclusión sobre los lenguajes: Realice una entrevista a un usuario/s experimentado de los lenguajes asignados con el fin de obtener una opinión acerca del lenguaje respecto de los temas tratados en el trabajo. Esta conclusión no debe superar una carilla.**
 
-* Encuesta - JAVA (Entrevistado: San Roman Alejandro - Desarrollador Sr Java - Santander Tecnología)
+Sobre las siguientes consultas se realizaron las encuestas de cada lenguaje
 
 _1 - ¿Considera que la sintaxis del lenguaje permite mantener un buen grado de legibilidad de código?_
-Si, el lenguaje te permite crear un grado de legibilidad bastante alto, potenciado a partir de las versión 9 con la inclusión de las lambdas y sobre todo dado que su sintáxis no permite generar construcciones para los nombres de variables (por mencionar un ejemplo) que sean confusas y difíciles de leer.
-
 _2 - ¿Qué ventajas/desventajas puede nombrar sobre la utilización de variables globales dentro de su código fuente?_
-Una variable global que sea vista por todo el programa rompería el paradigma de programación orientada a objetos. No tiene sentido en este lenguaje hacer algo así, de todos modos, la desventaja, en general, de usar variables globales es el riesgo de que alguién le cambie el valor y tenga efectos inesperados e indeseados en otras partes del programa.
-
 _3 - ¿Los tipos de datos ofrecidos pueden ser extendidos fácilmente y así crear nuevos?_
-Los tipos de datos del lenguaje, Integer, Long, etc son final, lo que quiere decir, no se pueden extender, pero uno puede hacer clases usando composición y lograr la funcionalidad deseada.
-
 _4 - ¿Qué dificultades o desventajas frente a otros lenguajes encuentra al momento de realizar pasaje de parámetros?_
-No encuentro deseventajas en el modo que Java pasa parámetros, los objetos se pasan por referencia y las primitivas por valor.
+_5 - ¿Considera como concepto de seguridad el hecho de que una variable conozca su tipo de dato antes de la ejecución del programa?_
+
+* Encuesta - JAVA (Entrevistado: San Roman Alejandro - Desarrollador Sr Java - Santander Tecnología)
+
+1 - Si, el lenguaje te permite crear un grado de legibilidad bastante alto, potenciado a partir de las versión 9 con la inclusión de las lambdas y sobre todo dado que su sintáxis no permite generar construcciones para los nombres de variables (por mencionar un ejemplo) que sean confusas y difíciles de leer.
+
+2 - Una variable global que sea vista por todo el programa rompería el paradigma de programación orientada a objetos. No tiene sentido en este lenguaje hacer algo así, de todos modos, la desventaja, en general, de usar variables globales es el riesgo de que alguién le cambie el valor y tenga efectos inesperados e indeseados en otras partes del programa.
+
+3 - Los tipos de datos del lenguaje, Integer, Long, etc son final, lo que quiere decir, no se pueden extender, pero uno puede hacer clases usando composición y lograr la funcionalidad deseada.
+
+4 - No encuentro deseventajas en el modo que Java pasa parámetros, los objetos se pasan por referencia y las primitivas por valor.
 Además y en la actualidad Java se está "mudando" a un lengjuaje mas funcional y así permitir tener objetos inmutables.
 
-_5 - ¿Considera como concepto de seguridad el hecho de que una variable conozca su tipo de dato antes de la ejecución del programa?_
-No necesariamente. En Java uno de los errores mas comunes en tiempo de ejecución es el de nullPointerException, y esto puede mitigarse ya que se concoce de ante mano el tipo de una variable.
+5 - No necesariamente. En Java uno de los errores mas comunes en tiempo de ejecución es el de nullPointerException, y esto puede mitigarse ya que se concoce de ante mano el tipo de una variable.
 
 * Encuesta - C (Entrevistado: Lopez Fernando - Docente Cátedra C - UNLP)
 
-_1 - ¿Considera que la sintaxis del lenguaje permite mantener un buen grado de legibilidad de código?_
-Si bien es posible escribir código difícil de leer en cualquier lenguaje de programación, considero que C es un lenguaje que permite escribir código muy legible (siempre que no se entre en declaraciones complejas como punteros a funciones y punteros a punteros). Pero en general, puede decirse que su grado de legibilidad no resulta complejo, aún para programador principiantes.
+1 - Si bien es posible escribir código difícil de leer en cualquier lenguaje de programación, considero que C es un lenguaje que permite escribir código muy legible (siempre que no se entre en declaraciones complejas como punteros a funciones y punteros a punteros). Pero en general, puede decirse que su grado de legibilidad no resulta complejo, aún para programador principiantes.
 
-_2 - ¿Qué ventajas/desventajas puede nombrar sobre la utilización de variables globales dentro de su código fuente?_
-En general recomendaría no usar nunca variables globales en un programa serio.
+2 - En general recomendaría no usar nunca variables globales en un programa serio.
 - El uso de variables globales incrementa la posibilidad de tener bugs difíciles de detectar. Por ejemplo si nos olvidamos de declarar una variable local y justo hay una local que se llama igual, el programa va a compilar pero va a acceder a la variable equivocada.
 - En un proyecto grande es difícil determinar en qué partes del programa se accede o modifica.
 - Hacen que el programa sea menos modularizable y más difícil de testear con tests de unidad.
 
-_3 - ¿Los tipos de datos ofrecidos pueden ser extendidos fácilmente y así crear nuevos?_
-El lenguaje permite crear nuevos tipos de datos, pero muchas veces es complejo definir estructuras de datos dinámicas (listas, árboles, diccionarios...) ya que el manejo de memoria dinámica no es automático.
+3 - El lenguaje permite crear nuevos tipos de datos, pero muchas veces es complejo definir estructuras de datos dinámicas (listas, árboles, diccionarios...) ya que el manejo de memoria dinámica no es automático.
 
-_4 - ¿Qué dificultades o desventajas frente a otros lenguajes encuentra al momento de realizar pasaje de parámetros?_
-C no cuenta con pasaje de parámetros por referencia (siempre es por copia), por lo que para modificar un valor dentro de una función hay que enviar un puntero a ese valor. Si uno no está acostumbrado esto a veces es difícil de entender.
+4 - C no cuenta con pasaje de parámetros por referencia (siempre es por copia), por lo que para modificar un valor dentro de una función hay que enviar un puntero a ese valor. Si uno no está acostumbrado esto a veces es difícil de entender.
 
-_5 - ¿Considera como concepto de seguridad el hecho de que una variable conozca su tipo de dato antes de la ejecución del programa?_
-Creo que ahí la seguridad está dada por el hecho que eso permite al compilador hacer una serie de chequeos estáticos sobre el código y detectar algunos de los posibles bugs que pueda haber.
+5 - Creo que ahí la seguridad está dada por el hecho que eso permite al compilador hacer una serie de chequeos estáticos sobre el código y detectar algunos de los posibles bugs que pueda haber.
 
 **I. Conclusión sobre el trabajo: Realice una conclusión mencionando los aportes que le generó la realización del trabajo en comparación con sus conocimientos previos de los lenguajes asignados.**
 
-Al realizar ambos trabajos provistos por la cátedra, llegamos a la conclusión de que ambos nos han enseñado a entender los conceptos básicos de cómo analizar el funcionamiento y características de un lenguaje de programación. Sin embargo creemos que el aprendizaje profundo es obtenido con el tiempo, en base a experiencia y sobre todo de la cantidad de código escrito. A medida que nos vamos enfrentando a diferentes problemas, vamos conociendo mejor el lenguaje y podemos tomar cada característica para aplicarla de la mejor forma. 
-Por otra parte cada aspecto que brinde es importante a la hora de seleccionar un lenguaje para llevar a cabo un proyecto de principio a fin, por esta razón el aprendizaje en cuanto, por ejemplo, a tipos de datos, restricciones en las operaciones por cada tipo, modos de ejecución (compilación o interpretación), curva de aprendizaje, portabilidad, documentación oficial y foros; estos aspectos y muchos más nos presentan mayor base de conocimiento para realizar una elección más óptima y ajustada a la necesidad inicial: poder desarrollar software y dar solución a un problema mediante esta herramienta.
+Al realizar ambos trabajos provistos por la cátedra, llegamos a la conclusión de que ambos nos han enseñado a entender los conceptos básicos de cómo analizar el funcionamiento y características de un lenguaje de programación. Sin embargo creemos que el aprendizaje profundo es obtenido con el tiempo, en base a experiencia y sobre todo de la cantidad de código escrito. A medida que nos vamos enfrentando a diferentes problemas, vamos conociendo mejor el lenguaje y podemos tomar cada característica para aplicarla de la mejor forma. Por otra parte cada aspecto que brinde es importante a la hora de seleccionar un lenguaje para llevar a cabo un proyecto de principio a fin, por esta razón el aprendizaje en cuanto, por ejemplo, a tipos de datos, restricciones en las operaciones por cada tipo, modos de ejecución (compilación o interpretación), curva de aprendizaje, portabilidad, documentación oficial y foros; estos aspectos y muchos más nos presentan mayor base de conocimiento para realizar una elección más óptima y ajustada a la necesidad inicial: poder desarrollar software y dar solución a un problema mediante esta herramienta.
 Podemos concluir entonces que la elección de un buen lenguaje basados en el conocimiento del mismo ya sea por investigación o experiencia previa nos garantiza, en cierta forma, gran parte del éxito del producto final y en consecuencia un cliente satisfecho.
