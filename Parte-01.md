@@ -58,8 +58,7 @@ C no fue creado para ser sencillos de aprender, sino que fue creado principalmen
 A continuación, se presenta un ejemplo en donde se ingresan dos números y se retorna cual es mayor por pantalla. Con este ejemplo, se puede evidenciar que Java es mas sencillo de comprender que C.
 
 ```c
-int main()
-{
+int main() {
     int n1, n2; printf( "\n   Introduzca el primer n%cmero (entero): ", 163 );
     scanf( "%d", &n1 ); printf( "\n   Introduzca el segundo n%cmero (entero): ", 163 );
     scanf( "%d", &n2 );
@@ -74,7 +73,7 @@ int main()
 ```
 
 ```java
-public class InOut{
+public class InOut {
     public static void main(String[]args){    
        Scanner teclado = new Scanner();
        int a; int b;
@@ -97,8 +96,8 @@ C es conocido por ser un lenguaje de tipeo permisivo; esto quiere decir que los 
 Por ejemplo, la expresión siguiente es válida en C:
 
 ```c
-char a; /*Declaro una variable para carácter*/
-int b; /*Declaro otra variable para número enteros*/
+   char a; /*Declaro una variable para carácter*/
+   int b; /*Declaro otra variable para número enteros*/
 b=a;
 ```
 
@@ -126,18 +125,18 @@ El lenguaje C no es ortogonal ya que tiene 3 tipos de datos compuestos: arreglos
 Por su parte Java tampoco es ortogonal. Supongamos que se quiere definir distintas variables de tipos numéricos para poder compararlas luego utilizando el operador ‘==’. En principio, existen distintas maneras de definir estas variables.
 
 ```java
-Integer a = 3; Integer b = 3; Integer c = new Integer(3); Integer d = new Integer(3); Integer e = new Integer(2); int f = 3;
+   Integer a = 3; Integer b = 3; Integer c = new Integer(3); Integer d = new Integer(3); Integer e = new Integer(2); int f = 3;
 ```
 
 Considerando que se utiliza el entero "objeto", la semántica esperada del operador ‘==’ funciona únicamente en condiciones con "literales", con "primitivos" o con objetos creados de manera especial (polimórfica), o sea, tenemos no-ortogonalidad. Sin embargo, el lenguaje no es consecuente con esto pues el operador ‘<’ no compara referencias mientras que el operador ‘==’ sí y además la comparación con ‘==’ compara valores cuando se trata de objetos inicializados de manera polimórfica (estamos hablando del objeto Integer).  Así:
 
 ```java
-if (a == b) /* Verdadero, funciona como esperado */ println("a == b");
-if (b == c) /* Falso, no funciona como esperado */ println("b == c");
-if (c == d) /* Falso, no funciona como esperado */ println("c == d");
-if (e < d) /* Verdadero, funciona como esperado (con la semántica de entero a pesar de ser referencias) */ println("e < d");
-if (d == f) /* Verdadero, funciona como esperado */ println("d == e");
-if (a == f) /* Verdadero, funciona como esperado */ println("a == e");
+   if (a == b) /* Verdadero, funciona como esperado */ println("a == b");
+   if (b == c) /* Falso, no funciona como esperado */ println("b == c");
+   if (c == d) /* Falso, no funciona como esperado */ println("c == d");
+   if (e < d) /* Verdadero, funciona como esperado (con la semántica de entero a pesar de ser referencias) */ println("e < d");
+   if (d == f) /* Verdadero, funciona como esperado */ println("d == e");
+   if (a == f) /* Verdadero, funciona como esperado */ println("a == e");
 ```
 
 * Eficiencia: Tiempo y Espacio. Esfuerzo humano. Optimización
@@ -185,7 +184,7 @@ En ambos lenguajes, la declaración de una o más variables tienen la siguiente 
 En el lenguaje C, puede ser un identificador cualquier palabra que comience por una letra o por un subrayado, pudiendo contener en su interior letras, números y subrayados. La longitud máxima de un identificador depende del compilador que se esté usando, pero, generalmente, suelen ser de 32 caracteres, ignorándose todos aquellos caracteres que componen el identificador y sobrepasan la longitud máxima. Algunos ejemplos de variables de C serían:
 
 ```c
-float a; int b,c; char caracter, otro_caracter;
+   float a; int b,c; char caracter, otro_caracter;
 ```
 
 En Java, el primer carácter tiene que ser una letra (a, b, c...), el carácter guión bajo (_) o el dólar ($), y los siguientes caracteres pueden ser letras, el guión bajo, el dólar o dígitos (0, 1, 2...).
@@ -208,7 +207,7 @@ _Donde, misma fila indica misma precedencia_
 En C, los operadores _incremento_ y _decremento_ pueden ubicarse antes o después del operando siempre y cuando esta instrucción sea usada de forma aislada. Por ej: 
 
 ```c
-++x; x++
+   ++x; x++
 ```
 
 Los operadores relacionales y lógicos de C y Java se encuentran detallados en el punto D, sección _TIPO_. En comparación, estos tienen menor prioridad que los operadores aritméticos, por lo que escribir “10>3+9” es equivalente a escribir “10>(3+9)”.
@@ -351,8 +350,7 @@ Los nombres de identificadores deben diferir en ortografía y mayúsculas y min�
 En este ejemplo, resultado es un identificador para una variable de tipo entero y main y printf son nombres de identificador para funciones.
 
 ```c
-void main()
-{
+void main() {
     int resultado;
     if ( resultado != 0 ) printf_s( "Ejemplo atributo Nombre N01\n" );
 }
@@ -494,7 +492,7 @@ A continuación, veremos un ejemplo de código en C con el fin de demostrar las 
 1.int main() {
 2.    int x;
 3.    static int z;
-4.    int funA(){
+4.    int funA() {
 5.        int x = 10;
 6.        int y;
 7.        printf("%d",x+y);
@@ -526,16 +524,15 @@ En Java, al igual que en C, todos los parámetros se pasan por valor. Cuando se 
 Cuando parámetro es de tipo primitivo, el paso por valor significa que, durante la ejecución del método, se reserva un nuevo espacio para el parámetro formal y no se puede modificar el parámetro real durante la ejecución del método. Por otra parte, si el argumento es de tipo referencia (array, objeto, etc) el paso por valor significa que no puede modificarse la referencia peso si se puede realizar llamadas a los métodos del objeto y modificar el valor asignado a las variables accesibles del objeto durante la ejecución del método.
 
 ```c
-void Alfa(int *val,float pos)
-{
+void Alfa(int *val,float pos) {
    *val=5; pos=7.7; return;
 }
-void Beta(int val,float *pos)
-{
+
+void Beta(int val,float *pos) {
    val=10; *pos=14.7;
 }
-int main(void)
-{
+
+int main(void) {
    int a=6; float b=9.87;
    printf(“Al principio valen a=%d b=%f\n”,a,b);
    Alfa(&a,b);
@@ -548,9 +545,9 @@ int main(void)
 Este programa mostrara en pantalla:
 
 ```c
-Al principio valen a=6 b=9.87
-Después de Alfa valen a=5 b=9.87
-Después de Beta valen a=5 b=14.7
+   Al principio valen a=6 b=9.87
+   Después de Alfa valen a=5 b=9.87
+   Después de Beta valen a=5 b=14.7
 ```
 
 ```java
@@ -583,33 +580,26 @@ En cuanto a su sistema de tipos, sabemos que ambos son lenguajes de tipado está
 Porque tanto en Java como en C, las entidades deben tener sus tipos definidos y el compilador chequea si todos coinciden antes de ejecutar el programa (en compilación), por lo que asignar un valor de un tipo incompatible a una entidad provocaría un error.
 
 ¿Por qué Java es fuertemente tipado?
-Porque posee fuertes restricciones para evitar el acceso indebido a memoria, garantizando la ausencia de errores en tiempo de ejecución. Java almacena cada objeto en una región de memoria y le coloca una etiqueta de clase a dicho objeto. Esto le permite al compilador chequear si un objeto puede o no realizar cierta operación en nuestro programa, comprobando si los tipos son compatibles antes de ejecutar el programa. Que sea fuertemente tipado (type safety) nos garantiza que los programas no harán cosas peligrosas, como tratar a punteros como si fueran números enteros o exceder el final de un arreglo. Además, las restricciones de tipado hacen posible que un módulo encapsule su estado. Esto le permite indicar cuáles de sus métodos y variables no pueden ser accedidos por fuera del código perteneciente al mismo. De esta forma, se reducen los puntos de acceso y se puede controlar mejor el acceso indebido al estado de los módulos.
-Java puede realizar operaciones entre datos de distintos tipos siempre y cuando sean compatibles. Para esto posee ciertas instrucciones que permiten al programador convertir los tipos (type-casting).
+Porque posee fuertes restricciones para evitar el acceso indebido a memoria, garantizando la ausencia de errores en tiempo de ejecución. Java almacena cada objeto en una región de memoria y le coloca una etiqueta de clase a dicho objeto. Esto le permite al compilador chequear si un objeto puede o no realizar cierta operación en nuestro programa, comprobando si los tipos son compatibles antes de ejecutar el programa. Que sea fuertemente tipado (type safety) nos garantiza que los programas no harán cosas peligrosas, como tratar a punteros como si fueran números enteros o exceder el final de un arreglo. Además, las restricciones de tipado hacen posible que un módulo encapsule su estado. Esto le permite indicar cuáles de sus métodos y variables no pueden ser accedidos por fuera del código perteneciente al mismo. De esta forma, se reducen los puntos de acceso y se puede controlar mejor el acceso indebido al estado de los módulos. También puede realizar operaciones entre datos de distintos tipos siempre y cuando sean compatibles. Para esto posee ciertas instrucciones que permiten al programador convertir los tipos (type-casting).
 
 Widening (automático)
 
 ```java
-{
-    int x = 10; int y= 5; double z = x + y;
-    System.out.println(z);  // “15.0” del tipo “double”
-}
+   int x = 10; int y= 5; double z = x + y;
+   System.out.println(z);  // “15.0” del tipo “double”
 ```
 
 Narrowing (error)
 
-```java
-{     
-     int x = 10; double y= 5.5; int z = x + y;
-     System.out.println(z); // “error: incompatible types: possible lossy conversion from double to int”
-}
+```java   
+   int x = 10; double y= 5.5; int z = x + y;
+   System.out.println(z); // “error: incompatible types: possible lossy conversion from double to int”
 ```
 
 Narrowing (manual)
 ```java
-{       
-     int x = 10; double y= 5.5; int z = x + (int) y;
-     System.out.println(z); // “15” del tipo “int”
-}
+   int x = 10; double y= 5.5; int z = x + (int) y;
+   System.out.println(z); // “15” del tipo “int”
 ```
 
 El compilador realiza “Widening” automáticamente, mientras que para hacer “Narrowing” requiere que el programador lo indique explícitamente, de lo contrario genera un error.
@@ -637,7 +627,7 @@ Una excepción es un acontecimiento que ocurre durante la ejecución de un progr
 C cuenta con una característica denominada especificación de excepciones, que sirve para enumerar, en una declaración, las excepciones que puede lanzar un método. Por ej:
 
 ```c
-class MiClase{
+class MiClase {
 private:
    int FX; int FY;
    void SetX (int _X) throw (EFueraRango); // Si hay problemas se crea un objeto de clase EFueraRango
@@ -646,14 +636,12 @@ private:
 
 // Funciones de escritura de las propiedades X e Y
 
-void TObjGraf :: SetX (int _X) throw (EFueraRango)
-{
+void TObjGraf :: SetX (int _X) throw (EFueraRango) {
    ...
    throw EFueraRango();  // Lanzar excepcion 
 }
 
-void TObjGraf :: SetY (int _Y) throw (EFueraRango)
-{
+void TObjGraf :: SetY (int _Y) throw (EFueraRango) {
    ...
    throw EFueraRango();  // Lanzar excepcion
 }
@@ -697,7 +685,7 @@ Un bloque try se puede anidar dentro de otro. Una excepción generada dentro del
 
 ```java
 // Uso de un bloque try anidado
-public class TryAnidado{
+public class TryAnidado {
     public static void main(String[] args) {
         int nums[]={4,8,16,32,64,128,256,512}; int denom[]={2,0,4,4,0,8};
 
