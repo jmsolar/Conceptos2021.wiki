@@ -504,7 +504,7 @@ A continuación, veremos un ejemplo de código en C con el fin de demostrar las 
 11.}
 ```
 
-| Ident | Tipo | R-valor | Alcance | T.V. |
+| Identificador | Tipo | R-valor | Alcance | T.V. |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | x (línea 2) | auto. | 0 | 3-5,9-11 | 1-11 |
 | z | estática | 0 | 4-11 | <1-11> |
@@ -528,20 +528,20 @@ Cuando parámetro es de tipo primitivo, el paso por valor significa que, durante
 ```c
 void Alfa(int *val,float pos)
 {
-*val=5; pos=7.7; return;
+   *val=5; pos=7.7; return;
 }
 void Beta(int val,float *pos)
 {
-val=10; *pos=14.7;
+   val=10; *pos=14.7;
 }
 int main(void)
 {
-int a=6; float b=9.87;
-printf(“Al principio valen a=%d b=%f\n”,a,b);
-Alfa(&a,b);
-printf(“Después de Alfa valen a=%d b=%f\n”,a,b);
-Beta(a,&b);
-printf(“Después de Beta valen a=%d b=%f\n”,a,b);
+   int a=6; float b=9.87;
+   printf(“Al principio valen a=%d b=%f\n”,a,b);
+   Alfa(&a,b);
+   printf(“Después de Alfa valen a=%d b=%f\n”,a,b);
+   Beta(a,&b);
+   printf(“Después de Beta valen a=%d b=%f\n”,a,b);
 }
 ```
 
@@ -575,7 +575,7 @@ Dentro:  50 60 70
 Despues: 10 60 70
 ```
 
-**F. Analice y explique la fortaleza del sistema de tiposde cada uno de los lenguajes asignados.**
+**F. Analice y explique la fortaleza del sistema de tipos de cada uno de los lenguajes asignados.**
 
 En cuanto a su sistema de tipos, sabemos que ambos son lenguajes de tipado estático, pero con la diferencia de que Java es fuertemente tipado y C es débilmente tipado.
 
@@ -618,8 +618,8 @@ El compilador realiza “Widening” automáticamente, mientras que para hacer �
 Una de estas vulnerabilidades es que permite realizar operaciones entre datos de distintos tipos sin las restricciones necesarias. Por ejemplo, podemos sumar un número entero (“int”) con un número con coma (“double”) y luego guardar el resultado en una variable del tipo “int”. Esto está mal, ya que podemos perder información del número con coma y sin embargo, el compilador no genera ningún error. 
 
 ```java
-int suma = 10 + 10.5; 
-printf("%d", suma);  // imprime el número 20, es incorrecto
+   int suma = 10 + 10.5;
+   printf("%d", suma);  // imprime el número 20, es incorrecto
 ```
 
 Esto se puede entender como un “Narrowing automático” del lenguaje C, generando una pérdida de información inadvertida por el compilador.
@@ -629,10 +629,10 @@ Otro ejemplo puede ser que permite manejar punteros como si fueran números ente
 
 Una excepción es un acontecimiento que ocurre durante la ejecución de un programa y que interrumpe el flujo normal de las instrucciones del programa. Algunos lenguajes no presentan mecanismos para el manejo de excepciones como Pascal, en estos casos se pueden simular este manejo de excepciones con otros recursos. Ejemplo de excepciones:
 
-    Abrir un archivo que no existe
-    Acceder a una clave de un diccionario que no existe
-    Invocar un método que no existe
-    Dividir por cero
+- [x] Abrir un archivo que no existe
+- [x] Acceder a una clave de un diccionario que no existe
+- [x] Invocar un método que no existe
+- [x] Dividir por cero
 
 C cuenta con una característica denominada especificación de excepciones, que sirve para enumerar, en una declaración, las excepciones que puede lanzar un método. Por ej:
 
@@ -663,13 +663,13 @@ void TObjGraf :: SetY (int _Y) throw (EFueraRango)
 
 ```c
 try {
-       <bloque de instrucciones críticas>
+   <bloque de instrucciones críticas>
 }
 catch (<tipo excepción1> <variable1>) {
-       <manejador 1>
+   <manejador 1>
 }
 catch (<tipo excepción2> <variable2>) {
-       ...
+   ...
 }
 ```
 
@@ -681,15 +681,15 @@ En Java:
 La forma general de los bloques de manejo de excepciones try/catch es la siguiente:
 
 ```java
-try{
-  //bloque de código para monitorear errores
- }
+try {
+   //bloque de código para monitorear errores
+}
 catch (TipoExcepcion1 exOb){
-  //Manejador para TipoExepción1
- }
+   //Manejador para TipoExepción1
+}
 catch (TipoExcepcion2 exOb){
- //Manejador para TipoExepción2
- }
+   //Manejador para TipoExepción2
+}
 ```
 
 _TipoExcepcion_ es el tipo de excepción que ocurrió. Cuando se lanza una excepción, es atrapada por su instrucción catch correspondiente, que luego procesa la excepción. Ahora bien, puede haber más de una declaración catch asociada con un try. El tipo de la excepción determina qué declaración de captura se ejecuta. Es decir, si el tipo de excepción especificado por una instrucción catch coincide con el de la excepción, entonces se ejecuta esa instrucción de catch (y todos los demás se anulan). Cuando se detecta una excepción, exOb recibirá su valor.
@@ -740,7 +740,7 @@ En este ejemplo, una excepción que puede ser manejada por el try interno, en es
 Al ejecutar el código catch de una excepción este finaliza y abandona la función actual, pero muchas veces esto puede provocar por ej: dejar conexiones abiertas a la base de datos, es decir, tener la sesión en ejecución; dejar archivos abiertos, etc. Para estos casos, es bueno contar con alguna instrucción a nivel del try catch que nos permita aún habiendo levantado una excepción, ejecutar un bloque adicional. Para ello hacemos uso de _finally_, que se ejecutara si o si. Para especificar un bloque de código a ejecutar cuando se sale de un bloque try/catch, definimos lo siguiente:
 
 ```java
-try{
+try {
    //bloque de código para monitorear errores
 }
 catch(TipoExcepcion1 exOb){
