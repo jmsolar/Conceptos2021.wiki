@@ -530,7 +530,66 @@ En Java, al igual que en C, todos los parámetros se pasan por valor. Cuando se 
 Cuando parámetro es de tipo primitivo, el paso por valor significa que, durante la ejecución del método, se reserva un nuevo espacio para el parámetro formal y no se puede modificar el parámetro real durante la ejecución del método.
 Por otra parte, si el argumento es de tipo referencia (array, objeto, etc) el paso por valor significa que no puede modificarse la referencia peso si se puede realizar llamadas a los métodos del objeto y modificar el valor asignado a las variables accesibles del objeto durante la ejecución del método.
 
+```c
+void Alfa(int *val,float pos)
+{
+*val=5;
+pos=7.7;
+return;
+}
+void Beta(int val,float *pos)
+{
+val=10;
+*pos=14.7;
+}
+int main(void)
+{
+int a=6;
+float b=9.87;
+printf(“Al principio valen a=%d b=%f\n”,a,b);
+Alfa(&a,b);
+printf(“Después de Alfa valen a=%d b=%f\n”,a,b);
+Beta(a,&b);
+printf(“Después de Beta valen a=%d b=%f\n”,a,b);
+}
+```
 
+Este programa mostrara en pantalla:
+
+```c
+Al principio valen a=6 b=9.87
+Después de Alfa valen a=5 b=9.87
+Después de Beta valen a=5 b=14.7
+```
+
+```java
+public class Parametros {
+    public static void main (String [] args ) {
+        int n;
+int [] v = new int[2];
+        n=10;
+        v[0]=20;
+        v[1]=30;
+ 
+        System.out.println("Antes:   " + n + " " + v[0] +" "+ v[1]);
+        cambiar(n, v);
+        System.out.println("Después: " + n + " " + v[0] +" "+ v[1]);
+    }
+    public static void cambiar (int a, int [] b) {
+        a = 50;
+        b[0] = 60; 
+        b[1] = 70;
+        System.out.println("Dentro: " + a + " " + b[0] +" "+ b[1]);
+    }
+} 
+```
+
+La ejecución del código anterior origina la siguiente salida por pantalla:
+```
+Antes:   10 20 30
+Dentro:  50 60 70
+Despues: 10 60 70
+```
 
 **F. Analice y explique la fortaleza del sistema de tiposde cada uno de los lenguajes asignados.**
 
