@@ -59,16 +59,13 @@ A continuación, se presenta un ejemplo en donde se ingresan dos números y se r
 
 ```c
 int main() {
-    int n1, n2; printf( "\n   Introduzca el primer n%cmero (entero): ", 163 );
-    scanf( "%d", &n1 ); printf( "\n   Introduzca el segundo n%cmero (entero): ", 163 );
-    scanf( "%d", &n2 );
-    if ( n1 > n2 )
-        printf( "\n   El %d es mayor.", n1 );
+    int n1, n2; printf("\n   Introduzca el primer n%cmero (entero): ", 163);
+    scanf("%d", &n1); printf("\n   Introduzca el segundo n%cmero (entero): ", 163);
+    scanf("%d", &n2);
+    if (n1 > n2) printf("\n   El %d es mayor.", n1);
     else
-        if ( n1 < n2 )
-            printf( "\n   El %d es mayor.", n2 );
-        else
-            printf( "\n   SON IGUALES" );
+        if (n1 < n2)printf("\n   El %d es mayor.", n2);
+        elseprintf("\n   SON IGUALES");
 }
 ```
 
@@ -313,10 +310,8 @@ La Expresión 1 se evalúa primero. Se trata de una expresión booleana, si no l
 
 ```c
   int main(void) {
-     int x;
-     printf("\nPor favor introduzca un numero entero:\n");
-     scanf("%d", &x);
-     printf( ( 0 < x) ? "\nEl numero es positivo\n":"\nEl numero no es positivo\n");
+     int x; printf("\nPor favor introduzca un numero entero:\n");
+     scanf("%d", &x); printf( ( 0 < x) ? "\nEl numero es positivo\n":"\nEl numero no es positivo\n");
      return 0;
   }
 ```
@@ -534,10 +529,8 @@ void Beta(int val,float *pos) {
 
 int main(void) {
    int a=6; float b=9.87;
-   printf(“Al principio valen a=%d b=%f\n”,a,b);
-   Alfa(&a,b);
-   printf(“Después de Alfa valen a=%d b=%f\n”,a,b);
-   Beta(a,&b);
+   printf(“Al principio valen a=%d b=%f\n”,a,b); Alfa(&a,b);
+   printf(“Después de Alfa valen a=%d b=%f\n”,a,b); Beta(a,&b);
    printf(“Después de Beta valen a=%d b=%f\n”,a,b);
 }
 ```
@@ -585,21 +578,18 @@ Porque posee fuertes restricciones para evitar el acceso indebido a memoria, gar
 Widening (automático)
 
 ```java
-   int x = 10; int y= 5; double z = x + y;
-   System.out.println(z);  // “15.0” del tipo “double”
+   int x = 10; int y= 5; double z = x + y; System.out.println(z);  // “15.0” del tipo “double”
 ```
 
 Narrowing (error)
 
 ```java   
-   int x = 10; double y= 5.5; int z = x + y;
-   System.out.println(z); // “error: incompatible types: possible lossy conversion from double to int”
+   int x = 10; double y= 5.5; int z = x + y; System.out.println(z); // “error: incompatible types: possible lossy conversion from double to int”
 ```
 
 Narrowing (manual)
 ```java
-   int x = 10; double y= 5.5; int z = x + (int) y;
-   System.out.println(z); // “15” del tipo “int”
+   int x = 10; double y= 5.5; int z = x + (int) y; System.out.println(z); // “15” del tipo “int”
 ```
 
 El compilador realiza “Widening” automáticamente, mientras que para hacer “Narrowing” requiere que el programador lo indique explícitamente, de lo contrario genera un error.
@@ -608,8 +598,7 @@ El compilador realiza “Widening” automáticamente, mientras que para hacer �
 Una de estas vulnerabilidades es que permite realizar operaciones entre datos de distintos tipos sin las restricciones necesarias. Por ejemplo, podemos sumar un número entero (“int”) con un número con coma (“double”) y luego guardar el resultado en una variable del tipo “int”. Esto está mal, ya que podemos perder información del número con coma y sin embargo, el compilador no genera ningún error. 
 
 ```java
-   int suma = 10 + 10.5;
-   printf("%d", suma);  // imprime el número 20, es incorrecto
+   int suma = 10 + 10.5; printf("%d", suma);  // imprime el número 20, es incorrecto
 ```
 
 Esto se puede entender como un “Narrowing automático” del lenguaje C, generando una pérdida de información inadvertida por el compilador.
@@ -650,15 +639,9 @@ void TObjGraf :: SetY (int _Y) throw (EFueraRango) {
 ¿Cómo capturar excepciones? El bloque con posibilidad de producir alguna excepción ("zona crítica") se encierra en un bloque _try catch_, la captura se efectúa en una instrucción catch y su procesamiento se realiza a continuación, en el bloque catch.
 
 ```c
-try {
-   <bloque de instrucciones críticas>
-}
-catch (<tipo excepción1> <variable1>) {
-   <manejador 1>
-}
-catch (<tipo excepción2> <variable2>) {
-   ...
-}
+   try { <bloque de instrucciones críticas> }
+   catch (<tipo excepción1> <variable1>) { <manejador 1> }
+   catch (<tipo excepción2> <variable2>) { ... }
 ```
 
 Podemos especificar tantos bloques catch para un bloque try como deseemos, en el momento que ocurra una excepción se ejecutará el bloque catch cuya clase concuerde con la de la excepción. Si se especifica catch (...) se capturará cualquier excepción. La excepción no tiene porqué lanzarse explícitamente en el bloque try sino que puede ser consecuencia de la ejecución de una función que se ha llamado dentro de ese bloque.
@@ -669,15 +652,9 @@ En Java:
 La forma general de los bloques de manejo de excepciones try/catch es la siguiente:
 
 ```java
-try {
-   //bloque de código para monitorear errores
-}
-catch (TipoExcepcion1 exOb){
-   //Manejador para TipoExepción1
-}
-catch (TipoExcepcion2 exOb){
-   //Manejador para TipoExepción2
-}
+   try { //bloque de código para monitorear errores }
+   catch (TipoExcepcion1 exOb){ //Manejador para TipoExepción1 }
+   catch (TipoExcepcion2 exOb){ //Manejador para TipoExepción2 }
 ```
 
 _TipoExcepcion_ es el tipo de excepción que ocurrió. Cuando se lanza una excepción, es atrapada por su instrucción catch correspondiente, que luego procesa la excepción. Ahora bien, puede haber más de una declaración catch asociada con un try. El tipo de la excepción determina qué declaración de captura se ejecuta. Es decir, si el tipo de excepción especificado por una instrucción catch coincide con el de la excepción, entonces se ejecuta esa instrucción de catch (y todos los demás se anulan). Cuando se detecta una excepción, exOb recibirá su valor.
@@ -728,19 +705,11 @@ En este ejemplo, una excepción que puede ser manejada por el try interno, en es
 Al ejecutar el código catch de una excepción este finaliza y abandona la función actual, pero muchas veces esto puede provocar por ej: dejar conexiones abiertas a la base de datos, es decir, tener la sesión en ejecución; dejar archivos abiertos, etc. Para estos casos, es bueno contar con alguna instrucción a nivel del try catch que nos permita aún habiendo levantado una excepción, ejecutar un bloque adicional. Para ello hacemos uso de _finally_, que se ejecutara si o si. Para especificar un bloque de código a ejecutar cuando se sale de un bloque try/catch, definimos lo siguiente:
 
 ```java
-try {
-   //bloque de código para monitorear errores
-}
-catch(TipoExcepcion1 exOb){
-   //manejador para TipoExcepcion1
-}
-catch(TipoExcepcion2 exOb){
-   //manejador para TipoExcepcion2
-}
+   try { //bloque de código para monitorear errores }
+   catch(TipoExcepcion1 exOb) { //manejador para TipoExcepcion1 }
+   catch(TipoExcepcion2 exOb) { //manejador para TipoExcepcion2 }
    //...
-finally{
-   //código final
-}
+finally { //código final }
 ```
 
 El bloque finally se ejecutará siempre que la ejecución abandone un bloque try/catch, sin importar las condiciones que lo causen. Es decir, si el bloque try finaliza normalmente, o debido a una excepción, el último código ejecutado es el definido por finally. Además se ejecuta si algún código dentro del bloque try o cualquiera de sus declaraciones catch retorna del método.
